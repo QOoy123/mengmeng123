@@ -802,7 +802,7 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     display:block; width:100%; height:auto;
     border:2px solid var(--run-border); border-radius:20px;
     box-shadow:0 12px 32px color-mix(in srgb, var(--run-accent) 14%, transparent);
-    touch-action:manipulation;
+    touch-action:none;
 }
 .runner-input {
     display:grid; grid-template-columns:1fr 1fr; gap:10px;
@@ -1944,7 +1944,7 @@ body.theme-zhuzhu .balloons { display:block; }
         <button type="button" class="btn primary" id="runJump">跳跃</button>
         <button type="button" class="btn" id="runDuck">按住躺倒</button>
     </div>
-    <p class="runner-shortcuts">键盘 <kbd>空格</kbd> / <kbd>↑</kbd> 跳跃 · 按住 <kbd>↓</kbd> 躺倒 · <kbd>Esc</kbd> 暂停 / 继续</p>
+    <p class="runner-shortcuts">键盘 <kbd>空格</kbd> / <kbd>↑</kbd> 跳跃 · 按住 <kbd>↓</kbd> 躺倒 · <kbd>Esc</kbd> 暂停 · 手机上滑跳跃、下滑躺倒</p>
     <div class="mini-result" id="runRules" role="dialog" aria-modal="true" aria-labelledby="runRulesTitle">
         <div class="modal-card">
             <h3 id="runRulesTitle">懵懵跑酷</h3>
@@ -1953,9 +1953,9 @@ body.theme-zhuzhu .balloons { display:block; }
             <table class="runner-keys" aria-label="跑酷操作键位">
                 <thead><tr><th scope="col">动作</th><th scope="col">电脑</th><th scope="col">手机</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">跳跃</th><td><kbd>空格</kbd> 或 <kbd>↑</kbd></td><td>点赛道或「跳跃」</td></tr>
-                    <tr><th scope="row">躺倒</th><td>按住 <kbd>↓</kbd></td><td>按住「躺倒」</td></tr>
-                    <tr><th scope="row">起身</th><td>松开 <kbd>↓</kbd></td><td>松开「躺倒」</td></tr>
+                    <tr><th scope="row">跳跃</th><td><kbd>空格</kbd> 或 <kbd>↑</kbd></td><td>在赛道上向上滑（点一下也行）</td></tr>
+                    <tr><th scope="row">躺倒</th><td>按住 <kbd>↓</kbd></td><td>在赛道上向下滑并按住</td></tr>
+                    <tr><th scope="row">起身</th><td>松开 <kbd>↓</kbd></td><td>手指离开屏幕</td></tr>
                     <tr><th scope="row">暂停 / 继续</th><td><kbd>Esc</kbd></td><td>点「暂停」或「继续」</td></tr>
                 </tbody>
             </table>
@@ -5084,9 +5084,45 @@ for(const id of ['runQuit','runBack','runRulesBack']){
     document.getElementById(id).addEventListener('click', closeRunner);
 }
 document.getElementById('runJump').addEventListener('click', runnerJump);
+const RUN_SWIPE = { id:null, x:0, y:0, time:0, axis:0, ducked:false };
+function runnerSwipeEnd(event){
+    if(RUN_SWIPE.id !== event.pointerId) return;
+    const dy = Math.abs(event.clientY - RUN_SWIPE.y);
+    const tapped = RUN_SWIPE.axis === 0 && dy < 14 && performance.now() - RUN_SWIPE.time < 320;
+    RUN_SWIPE.id = null;
+    if(RUN_SWIPE.ducked){
+        RUN_SWIPE.ducked = false;
+        if(RUN.duckPointer === event.pointerId) RUN.duckPointer = null;
+    }
+    if(tapped) runnerJump();
+}
 runCanvas.addEventListener('pointerdown', event=>{
-    if(event.button === 0) runnerJump();
+    if(event.button !== 0 || RUN_SWIPE.id !== null) return;
+    try { runCanvas.setPointerCapture(event.pointerId); } catch(e){}
+    RUN_SWIPE.id = event.pointerId;
+    RUN_SWIPE.x = event.clientX;
+    RUN_SWIPE.y = event.clientY;
+    RUN_SWIPE.time = performance.now();
+    RUN_SWIPE.axis = 0;
+    RUN_SWIPE.ducked = false;
 });
+runCanvas.addEventListener('pointermove', event=>{
+    if(RUN_SWIPE.id !== event.pointerId || RUN_SWIPE.axis !== 0) return;
+    const dy = event.clientY - RUN_SWIPE.y;
+    const dx = event.clientX - RUN_SWIPE.x;
+    if(Math.abs(dy) < 16 || Math.abs(dy) <= Math.abs(dx)) return;
+    if(dy < 0){
+        RUN_SWIPE.axis = -1;
+        runnerJump();
+    } else if(RUN.playing && !gameClocks.runner.paused && RUN.duckPointer === null){
+        RUN_SWIPE.axis = 1;
+        RUN.duckPointer = event.pointerId;
+        RUN_SWIPE.ducked = true;
+    }
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    runCanvas.addEventListener(type, runnerSwipeEnd);
+}
 runDuckButton.addEventListener('pointerdown', event=>{
     if(!RUN.playing || gameClocks.runner.paused || event.button !== 0 || RUN.duckPointer !== null) return;
     runDuckButton.setPointerCapture(event.pointerId);
