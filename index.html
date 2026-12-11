@@ -818,6 +818,15 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     border-radius:4px; background:white; font:inherit; white-space:nowrap;
 }
 .runner-shortcuts { color:var(--run-accent); margin:8px 0 0; font-size:12px; text-align:center; }
+.runner-rotate {
+    position:fixed; left:50%; top:max(14px, env(safe-area-inset-top)); z-index:12;
+    padding:9px 16px; border-radius:999px; font-size:13px; white-space:nowrap;
+    color:var(--run-accent); background:#fff; border:1.5px solid var(--run-border);
+    box-shadow:0 8px 22px color-mix(in srgb, var(--run-accent) 18%, transparent);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translate(-50%, -10px); transition:opacity .22s, transform .22s, visibility .22s;
+}
+.runner-rotate.show { opacity:1; visibility:visible; transform:translate(-50%, 0); }
 @media (max-height:460px) and (orientation:landscape) {
     .runner-stage, #runner .runner-input { max-width:min(720px, 132vh); }
 }
@@ -1937,6 +1946,7 @@ body.theme-zhuzhu .balloons { display:block; }
         <div class="mini-stat">得分 <b id="runScore">0</b></div>
         <div class="mini-stat">最佳 <b id="runBest">0</b></div>
     </div>
+    <div class="runner-rotate" id="runRotate" role="status">手机上横屏玩更顺手，把手机转过来吧</div>
     <div class="runner-stage">
         <canvas id="runCanvas" tabindex="-1" width="720" height="300" aria-label="懵懵跑酷赛道"></canvas>
     </div>
@@ -4809,6 +4819,8 @@ const runBest = document.getElementById('runBest');
 const runPortrait = new Image();
 const runSleepPortrait = new Image();
 const runDuckButton = document.getElementById('runDuck');
+const runRotate = document.getElementById('runRotate');
+let runRotateTimer = 0;
 const RUN_GROUND = 236;
 const RUN_X = 104;
 const RUN_W = 720;
@@ -4857,6 +4869,7 @@ function openRunner(){
     runResult.classList.remove('show');
     runnerDialog(runRules);
     drawRunner();
+    showRunnerRotate();
     document.getElementById('runStart').focus();
     resetIdle();
 }
@@ -4877,9 +4890,21 @@ function runnerDialog(dialog){
     }
 }
 
+function showRunnerRotate(){
+    const portrait = window.innerHeight > window.innerWidth;
+    const narrow = Math.min(window.innerWidth, window.innerHeight) < 820;
+    const touch = navigator.maxTouchPoints > 0;
+    const show = portrait && narrow && touch;
+    runRotate.classList.toggle('show', show);
+    clearTimeout(runRotateTimer);
+    if(show) runRotateTimer = setTimeout(()=>runRotate.classList.remove('show'), 5200);
+}
+
 function closeRunner(){
     if(RUN.playing) saveRunnerBest();
     stopRunner();
+    clearTimeout(runRotateTimer);
+    runRotate.classList.remove('show');
     runnerEl.classList.remove('open');
     runnerDialog(null);
     resetIdle();
@@ -5150,6 +5175,9 @@ window.addEventListener('keyup', event=>{
 window.addEventListener('blur', ()=>{
     RUN.duckKey = false;
     RUN.duckPointer = null;
+});
+window.addEventListener('resize', ()=>{
+    if(window.innerWidth >= window.innerHeight) runRotate.classList.remove('show');
 });
 
 document.getElementById('mChat').addEventListener('click', ()=>{ hideMenu(); hideFortune(); openChat(); resetIdle(); });
