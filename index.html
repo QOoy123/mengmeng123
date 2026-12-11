@@ -10,7 +10,6 @@
 html, body { width:100%; height:100%; overflow:hidden; font-family:'PingFang SC','Microsoft YaHei',sans-serif; }
 body { background:#fff8fa; position:relative; }
 
-/* ================= 房间 ================= */
 .floor { position:absolute; bottom:0; left:0; width:100%; height:22%; background:#fce4ec; border-top:2px solid #f48fb1; z-index:1; }
 .wall {
     position:absolute; top:0; left:0; width:100%; height:78%;
@@ -22,7 +21,6 @@ body { background:#fff8fa; position:relative; }
 .scene { position:absolute; width:100%; height:100%; z-index:2; overflow:hidden; }
 .room { position:absolute; inset:0; }
 
-/* 窗户 */
 .window {
     position:absolute; top:8%; left:6%;
     width:160px; height:180px;
@@ -59,7 +57,6 @@ body { background:#fff8fa; position:relative; }
 .cloud2::before { width:14px; height:14px; top:-7px; left:4px; }
 .cloud2::after { width:18px; height:18px; top:-9px; left:14px; }
 
-/* 窗外下雪 */
 .snow { position:absolute; inset:0; z-index:2; pointer-events:none; }
 .snow i {
     position:absolute; top:-10px;
@@ -98,7 +95,6 @@ body { background:#fff8fa; position:relative; }
 .snow i:nth-child(21) { left:82%; width:6px; height:6px; animation-duration:6.9s; animation-delay:-5.9s; }
 .snow i:nth-child(22) { left:90%; width:5px; height:5px; animation-duration:4.9s; animation-delay:-1.9s; }
 
-/* 雨天：与雪天按现实日期轮换，一天一种 */
 .rain { position:absolute; inset:0; z-index:2; pointer-events:none; display:none; }
 .rain i {
     position:absolute; top:-14px;
@@ -133,7 +129,6 @@ body.weather-rain .rain { display:block; }
 body.weather-rain .snow { display:none; }
 body.weather-rain .window { background:linear-gradient(180deg, #b7c7dc, #e2e9f3); }
 
-/* 晴天 */
 body.weather-sunny .rain { display:none; }
 body.weather-sunny .snow { display:none; }
 body.weather-sunny .window { background:linear-gradient(180deg, #a9dcff, #eaf8ff); }
@@ -144,7 +139,6 @@ body.weather-sunny .window::after {
     box-shadow:0 0 18px 10px rgba(255,224,102,0.45);
 }
 
-/* 夜晚 */
 .window .moon {
     position:absolute; top:24px; right:26px;
     width:34px; height:34px; border-radius:50%;
@@ -162,12 +156,11 @@ body.night .window .moon, body.night .window .star { opacity:1; }
 body.night .window .cloud { opacity:0; }
 body.night .lamp-glow { opacity:1; }
 body.night .rug { opacity:0.55; }
-/* 晚上晴天不出太阳，改由夜空月亮/星星呈现 */
+
 body.night.weather-sunny .window::after { display:none; }
-/* 雨夜也不该有月亮星星 */
+
 body.night.weather-rain .window .moon, body.night.weather-rain .window .star { opacity:0; }
 
-/* 相框 */
 .pic-frame {
     position:absolute; top:12%; right:8%;
     width:110px; height:130px;
@@ -188,7 +181,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .pic-frame.small { top:34%; right:6%; width:70px; height:85px; border-width:4px; }
 .pic-frame.small .pic-inner img { object-position:50% 22%; }
 
-/* 挂墙屏幕：轮播专辑封面 */
 .tv { position:absolute; top:15%; left:50%; transform:translateX(-50%); z-index:3; }
 .tv-screen {
     position:relative;
@@ -209,7 +201,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 }
 .tv-screen img.on { opacity:1; }
 
-/* 沙发 */
 .couch { position:absolute; bottom:22%; right:4%; width:220px; height:100px; z-index:3; cursor:pointer; }
 .couch-body {
     position:absolute; bottom:0; left:10px; right:10px; height:65px;
@@ -241,7 +232,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .couch-pillow.p1 { left:35px; }
 .couch-pillow.p2 { right:35px; }
 
-/* 小床 */
 .bed { position:absolute; bottom:22%; left:24%; width:180px; height:84px; z-index:3; cursor:pointer; }
 .bed-headboard {
     position:absolute; left:0; bottom:0;
@@ -283,7 +273,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .bed-leg.l { left:26px; }
 .bed-leg.r { right:12px; }
 
-/* 桌子 + 台灯 */
 .table { position:absolute; bottom:22%; left:3%; width:100px; height:70px; z-index:3; }
 .table-top {
     position:absolute; top:0; left:0; right:0; height:14px;
@@ -312,7 +301,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 }
 @keyframes glow { 0%,100%{opacity:0.6; transform:scale(1);} 50%{opacity:1; transform:scale(1.08);} }
 
-/* 书架 */
 .shelf { position:absolute; bottom:22%; left:1%; width:40px; height:90px; z-index:3; }
 .shelf-board { position:absolute; left:0; right:0; height:3px; background:#a1887f; border-radius:1px; }
 .shelf-board.s1 { bottom:28px; }
@@ -326,7 +314,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .shelf-book.b5 { left:16px; bottom:60px; height:23px; background:#ab47bc; }
 .shelf-book.b6 { left:26px; bottom:60px; height:24px; background:#26c6da; }
 
-/* 盆栽 */
 .plant { position:absolute; bottom:22%; left:60%; width:45px; height:60px; z-index:3; }
 .plant-pot {
     position:absolute; bottom:0; left:5px; right:5px; height:22px;
@@ -344,7 +331,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .plant-leaf.l2 { left:15px; transform:rotate(0deg); height:34px; }
 .plant-leaf.l3 { right:0; transform:rotate(25deg); }
 
-/* 地毯 */
 .rug {
     position:absolute; bottom:20%; left:15%;
     width:70%; height:16px;
@@ -355,7 +341,6 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
     opacity:0.7;
 }
 
-/* ================= 角色 ================= */
 #char {
     position:absolute; bottom:22%; left:46%;
     cursor:pointer; z-index:10;
@@ -364,11 +349,10 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
     transition:left 0.6s ease-out, bottom 0.6s ease-out;
 }
 #char img { display:block; width:100%; height:100%; pointer-events:none; }
-/* 闭眼/开心图层：预加载后叠加显示，眨眼时不需要临时加载图片 */
+
 #char img.face-layer { position:absolute; inset:0; opacity:0; }
 #char img.face-layer.on { opacity:1; }
 
-/* 头顶颜文字气泡 */
 .char-bubble {
     position:absolute; bottom:calc(100% + 6px); left:50%;
     transform:translateX(-50%) translateY(5px) scale(0.9);
@@ -400,7 +384,6 @@ body.theme-zhuzhu .char-bubble::after { border-top-color:#5fbf9e; }
 body.theme-baimeng .char-bubble { border-color:#f49ac6; color:#DC93C8; }
 body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 
-/* 呼吸：作用在图片上，身体轻微起伏，脚下保持不动 */
 @keyframes breathe {
     0%, 100% { transform:scale(1, 1) translateY(0); }
     28%      { transform:scale(0.996, 1.034) translateY(-2.2px); }
@@ -410,7 +393,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 #char.breathing img { animation:breathe 6s ease-in-out infinite; transform-origin:center bottom; }
 #char.walking img, #char.sitting img, #char.lying-out img, #char.lying-breathe img { animation:none; }
 
-/* 站立时缓慢换重心，呼吸之外再多一点活人感 */
 @keyframes idle-sway {
     0%, 100% { transform:rotate(0deg) translateX(0); }
     22%      { transform:rotate(-1.1deg) translateX(-1.2px); }
@@ -447,7 +429,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 }
 #char.sitting { animation: sit-breathe 3.8s ease-in-out infinite; }
 
-/* 百懵：睡觉图本身就是躺姿，取消压扁动画，改成均匀的呼吸起伏 */
 #char.pose-sleep { animation:none; transform:none; }
 #char.pose-sleep > img {
     object-fit:contain; object-position:center bottom;
@@ -497,7 +478,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     100% { opacity:0; transform:translate(-50%, -26px) scale(1.15); }
 }
 
-/* ================= 通用按钮 ================= */
 .btn {
     border:2px solid #f48fb1;
     border-radius:16px;
@@ -513,7 +493,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .btn.primary { background:#f48fb1; color:#fff; }
 .btn.primary:active { background:#f06292; }
 
-/* 时间 */
 .status {
     position:absolute; top:12px; left:12px;
     background:#fff; border:2px solid #f48fb1; border-radius:10px;
@@ -530,7 +509,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     padding:2px 6px;
 }
 
-/* ================= 运势卡片 ================= */
 .fortune {
     position:fixed;
     left:50%; top:7%;
@@ -562,7 +540,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .lvl-norm { background:#e3f2fd; color:#1565c0; }
 .lvl-bad { background:#ffebee; color:#c62828; }
 
-/* ================= 小菜单 ================= */
 .menu-card {
     position:fixed;
     left:50%; top:8%;
@@ -627,7 +604,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .weather-pick button.on { background:#f7a8ca; color:#fff; box-shadow:0 2px 6px rgba(244,143,177,0.35); }
 .weather-note { font-size:10px; color:#c99ab2; text-align:center; padding:1px 0 0; }
 
-/* ================= 聊天 ================= */
 .chat-card {
     position:fixed;
     left:50%; top:6%;
@@ -684,7 +660,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .chat-input input:focus { border-color:#f8bbd0; }
 .chat-input .btn { padding:6px 12px; font-size:13px; }
 
-/* ================= 消消乐 ================= */
 #game {
     position:fixed; inset:0;
     background:
@@ -749,7 +724,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .tile.special .face { box-shadow:0 0 0 2px rgba(226,184,92,0.55), 0 2px 6px rgba(226,184,92,0.35); }
 .game-tip { font-size:12px; color:#999; margin-top:10px; text-align:center; }
 
-/* ================= 弹窗 ================= */
 .modal {
     position:fixed; inset:0;
     background:rgba(255,248,250,0.88);
@@ -776,7 +750,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .modal-card img { width:96px; margin:4px auto 6px; display:block; }
 .modal-card img.jump { animation:happy-hop 0.9s ease-out 2; }
 
-/* ================= 小游戏通用 ================= */
 .mini {
     position:fixed; inset:0;
     background:
@@ -797,7 +770,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .mini-stat b { color:#f48fb1; font-size:14px; }
 .mini-tip { width:100%; max-width:430px; text-align:center; font-size:12px; color:#999; margin:6px 0 10px; }
 
-/* ================= 连连看 ================= */
 .lnk-stats { display:flex; gap:8px; width:100%; max-width:390px; margin:2px 0 8px; }
 .lnk-stat {
     flex:1; background:#fff; border:2px solid #f8bbd0; border-radius:12px;
@@ -827,7 +799,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 @keyframes lnk-shake { 0%,100%{transform:translateX(0);} 30%{transform:translateX(-3px);} 60%{transform:translateX(3px);} }
 @keyframes lnk-gone { to { transform:scale(0.2); opacity:0; } }
 
-/* 跳一跳 */
 .jp-stage {
     position:relative;
     width:100%; max-width:min(430px, 50vh);
@@ -861,7 +832,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .jp-diff button.on { background:#f48fb1; border-color:#f48fb1; color:#fff; }
 .jp-diff button:active { transform:scale(0.97); }
 
-/* 翻牌 */
 .mem-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; width:100%; max-width:430px; }
 .mem-card {
     position:relative; aspect-ratio:1/1;
@@ -882,7 +852,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .mem-card.open img, .mem-card.done img { opacity:1; }
 .mem-card.done { border-color:#f48fb1; background:#fff0f5; }
 
-/* 拼图 */
 .pz-wrap { width:100%; max-width:430px; }
 .pz-actions { display:flex; gap:8px; margin-bottom:10px; }
 .pz-actions .btn { padding:5px 14px; font-size:12px; }
@@ -897,7 +866,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .pz-tile:active { transform:scale(0.97); }
 .pz-tile.sel { outline:3px solid #f48fb1; outline-offset:-3px; z-index:2; }
 
-/* 找朋友 */
 .fr-stage { position:relative; width:100%; max-width:430px; flex:1; min-height:320px; margin-top:6px; }
 .fr-door { position:absolute; left:6%; bottom:18%; width:96px; height:160px; perspective:600px; cursor:pointer; }
 .fr-door-frame { position:absolute; inset:0; border:5px solid #f48fb1; border-radius:8px 8px 4px 4px; background:#fff3f7; }
@@ -942,7 +910,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 }
 .mini-result.show { display:flex; }
 
-/* ================= 敲懵懵（打地鼠） ================= */
 .wh-grid {
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -973,7 +940,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .wh-hole.up img { bottom:8%; }
 #whStart, #ctStart { margin-top:12px; }
 
-/* ================= 懵懵接接乐 ================= */
 .ct-stage {
     position:relative;
     width:100%; max-width:430px;
@@ -998,7 +964,7 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     pointer-events:none;
 }
 .ct-item img { width:100%; height:100%; object-fit:contain; }
-/* ================= 井字棋 ================= */
+
 .ttt-grid {
     display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(4, minmax(0, 1fr)); gap:7px;
     width:100%; max-width:340px; aspect-ratio:1/1;
@@ -1028,7 +994,7 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .ttt-diff button b { font-size:12px; font-weight:bold; }
 .ttt-diff button span { font-size:10px; white-space:nowrap; }
 .ttt-diff button.on { background:#f48fb1; border-color:#f48fb1; color:#fff; }
-/* 百懵自选对手 */
+
 .ttt-opp { display:none; margin:10px 0 12px; }
 .ttt-opp-title { font-size:12px; font-weight:bold; color:#f48fb1; margin-bottom:7px; }
 .ttt-opp-btns { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
@@ -1047,7 +1013,6 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .ttt-rps-btns .btn { padding:7px 16px; }
 #tttRestart { padding:5px 16px; font-size:12px; }
 
-/* ================= 陆陆主题：换成陆陆时房间配色 ================= */
 body.theme-lulu { background:#fffaf4; }
 body.theme-lulu .wall {
     background:
@@ -1077,7 +1042,7 @@ body.theme-lulu .table-top { background:linear-gradient(180deg, #fff0e8, #ffd2c1
 body.theme-lulu .table-leg { background:#ef9f80; }
 body.theme-lulu .status { border-color:#ef9f80; color:#d9704f; }
 body.theme-lulu .credit { color:#d9704f; border-color:rgba(217,112,79,0.45); }
-/* 陆陆房间：窗帘和时钟也换成橘色系，避免还是默认粉色 */
+
 body.theme-lulu .m-deco.curtain {
     background:repeating-linear-gradient(90deg, #ffcbb8 0 7px, #fff1e9 7px 15px);
     border-color:#ef9f80;
@@ -1089,7 +1054,6 @@ body.theme-lulu .m-deco.clock {
 body.theme-lulu .m-deco.clock::before { background:#d9704f; }
 body.theme-lulu .m-deco.clock::after { background:#ef9f80; }
 
-/* ================= 猪猪懵主题：薄荷绿房间配色 ================= */
 body.theme-zhuzhu { background:#f1fbf6; }
 body.theme-zhuzhu .wall {
     background:
@@ -1120,7 +1084,6 @@ body.theme-zhuzhu .table-leg { background:#7fc9ad; }
 body.theme-zhuzhu .status { border-color:#7fc9ad; color:#2f8a6d; }
 body.theme-zhuzhu .credit { color:#2f8a6d; border-color:rgba(47,138,109,0.45); }
 
-/* ================= 百懵主题：樱花粉房间配色（主色 #FDBAD9） ================= */
 body.theme-baimeng { background:#fff0f7; }
 body.theme-baimeng .wall {
     background:
@@ -1159,7 +1122,6 @@ body.theme-baimeng .table-leg { background:#f49ac6; }
 body.theme-baimeng .status { border-color:#f49ac6; color:#DC93C8; }
 body.theme-baimeng .credit { color:#DC93C8; border-color:rgba(220,147,200,0.45); }
 
-/* 百懵房间：墙面小装饰统一成樱花粉系 */
 body.theme-baimeng .m-deco.bunting::before { background:#f49ac6; }
 body.theme-baimeng .m-deco.bunting i:nth-child(1){ background:#f7a8d0; }
 body.theme-baimeng .m-deco.bunting i:nth-child(2){ background:#ffd9ec; }
@@ -1188,7 +1150,6 @@ body.theme-baimeng .m-deco.wallshelf .pot { background:linear-gradient(180deg,#f
 body.theme-baimeng .m-deco.sparkle.s1 { background:#ffd9ec; }
 body.theme-baimeng .m-deco.sparkle.s3 { background:#ffe3f1; }
 
-/* 百懵专属大相框：横向放大，照片完整放进相框，不再裁切 */
 body.theme-baimeng .pic-frame:not(.small) {
     top:8%; right:6%;
     width:176px; height:134px;
@@ -1203,7 +1164,6 @@ body.theme-baimeng .pic-frame.small { top:44%; right:6%; }
     body.theme-baimeng .pic-frame.small { top:30%; right:5%; }
 }
 
-/* 猪猪懵房间：墙面小装饰换成薄荷绿系，避免粉色和绿色打架 */
 body.theme-zhuzhu .m-deco.bunting::before { background:#7fc9ad; }
 body.theme-zhuzhu .m-deco.bunting i:nth-child(1){ background:#5fbf9e; }
 body.theme-zhuzhu .m-deco.bunting i:nth-child(2){ background:#c9ecd8; }
@@ -1232,7 +1192,6 @@ body.theme-zhuzhu .m-deco.wallshelf .pot { background:linear-gradient(180deg,#f0
 body.theme-zhuzhu .m-deco.sparkle.s1 { background:#bfe9d9; }
 body.theme-zhuzhu .m-deco.sparkle.s3 { background:#c9ecd8; }
 
-/* 气球：仅猪猪懵房间出现，轻轻飘动 */
 .balloons { display:none; position:absolute; top:0.5%; left:2%; width:130px; height:70px; z-index:4; pointer-events:none; }
 body.theme-zhuzhu .balloons { display:block; }
 .balloons i { position:absolute; bottom:0; width:26px; height:32px; border-radius:50%; box-shadow:inset -3px -4px 6px rgba(0,0,0,0.10); }
@@ -1251,7 +1210,6 @@ body.theme-zhuzhu .balloons { display:block; }
     .balloons { transform:scale(0.65); left:0; top:0; }
 }
 
-/* ================= 墙面小装饰（桌面尺寸，手机端在下方覆盖） ================= */
 .m-deco { display:block; }
 
 .m-deco.bunting {
@@ -1340,7 +1298,6 @@ body.theme-zhuzhu .balloons { display:block; }
 .m-deco.sparkle.s3 { top:48%; left:44%; width:16px; height:16px; background:#ffd1e8; }
 .m-deco.sparkle.s4 { top:55%; left:86%; width:12px; height:12px; background:#b3e5fc; }
 
-/* ================= 手机端适配（桌面布局不受影响） ================= */
 @media (max-width: 640px) {
     .status { top:8px; left:8px; padding:4px 9px; font-size:12px; }
 
@@ -1380,7 +1337,6 @@ body.theme-zhuzhu .balloons { display:block; }
     .plant { left:56%; transform:scale(0.65); transform-origin:50% 100%; }
     .rug { left:8%; width:84%; height:12px; }
 
-    /* --- 墙面小装饰 --- */
     .m-deco { display:block; }
 
     .m-deco.bunting {
@@ -1486,7 +1442,6 @@ body.theme-zhuzhu .balloons { display:block; }
     <div class="wall"></div>
     <div class="status" id="status">你好</div>
 
-    <!-- 窗户 -->
     <div class="window">
         <div class="cloud"></div>
         <div class="cloud cloud2"></div>
@@ -1510,11 +1465,9 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
     <div class="window-sill"></div>
 
-    <!-- 挂画 -->
     <div class="pic-frame"><div class="pic-inner"><img id="picBig" src="相片1.png" alt=""></div></div>
     <div class="pic-frame small"><div class="pic-inner"><img id="picSmall" src="相片2.png" alt=""></div></div>
 
-    <!-- 挂墙屏幕：轮播专辑封面 -->
     <div class="tv">
         <div class="tv-screen" id="tvScreen">
             <img src="专辑封面/1.jpg" alt="" class="on">
@@ -1527,7 +1480,6 @@ body.theme-zhuzhu .balloons { display:block; }
         </div>
     </div>
 
-    <!-- 手机端墙面装饰（桌面端隐藏） -->
     <div class="m-deco bunting" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i>
         <i></i><i></i><i></i><i></i><i></i><i></i>
@@ -1545,7 +1497,6 @@ body.theme-zhuzhu .balloons { display:block; }
     <div class="m-deco sparkle s3" aria-hidden="true"></div>
     <div class="m-deco sparkle s4" aria-hidden="true"></div>
 
-    <!-- 气球（猪猪懵房间） -->
     <div class="balloons" aria-hidden="true">
         <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i>
     </div>
@@ -1554,7 +1505,7 @@ body.theme-zhuzhu .balloons { display:block; }
     <div class="rug"></div>
 
     <div class="scene" id="scene">
-        <!-- 小床 -->
+
         <div class="bed" id="bed">
             <div class="bed-headboard"></div>
             <div class="bed-frame"></div>
@@ -1565,7 +1516,6 @@ body.theme-zhuzhu .balloons { display:block; }
             <div class="bed-leg r"></div>
         </div>
 
-        <!-- 沙发 -->
         <div class="couch" id="couch">
             <div class="couch-back"></div>
             <div class="couch-arm left"></div>
@@ -1575,7 +1525,6 @@ body.theme-zhuzhu .balloons { display:block; }
             <div class="couch-pillow p2"></div>
         </div>
 
-        <!-- 小桌子 + 台灯 -->
         <div class="table">
             <div class="lamp">
                 <div class="lamp-glow"></div>
@@ -1588,7 +1537,6 @@ body.theme-zhuzhu .balloons { display:block; }
             <div class="table-leg l2"></div>
         </div>
 
-        <!-- 书架 -->
         <div class="shelf">
             <div class="shelf-board s3"></div>
             <div class="shelf-book b4"></div>
@@ -1601,7 +1549,6 @@ body.theme-zhuzhu .balloons { display:block; }
             <div class="shelf-book b3"></div>
         </div>
 
-        <!-- 盆栽 -->
         <div class="plant">
             <div class="plant-leaf l1"></div>
             <div class="plant-leaf l2"></div>
@@ -1609,7 +1556,6 @@ body.theme-zhuzhu .balloons { display:block; }
             <div class="plant-pot"></div>
         </div>
 
-        <!-- 天懵 -->
         <div id="char" class="breathing" style="width:120px; height:140px;">
             <img id="charImg" src="mengmeng.png" alt="天懵">
             <img id="charCloseImg" class="face-layer" alt="" aria-hidden="true">
@@ -1618,7 +1564,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 运势卡片 -->
 <div class="fortune" id="fortune">
     <div class="f-head">
         <span class="score" id="fScore">--</span>
@@ -1634,7 +1579,6 @@ body.theme-zhuzhu .balloons { display:block; }
     <button class="btn primary close" id="fClose">好的</button>
 </div>
 
-<!-- 小菜单 -->
 <div class="menu-card" id="menu">
     <div class="menu-head">
         <b>想做什么呢？</b>
@@ -1689,7 +1633,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 聊天 -->
 <div class="chat-card" id="chat">
     <div class="chat-head">
         <span id="cTitle">和天懵聊天</span>
@@ -1707,7 +1650,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 消消乐 -->
 <div id="game">
     <div class="game-head">
         <button class="btn small" id="gQuit">返回</button>
@@ -1749,7 +1691,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 找朋友 -->
 <div class="mini" id="friend">
     <div class="mini-head">
         <button class="btn small" id="frQuit">返回</button>
@@ -1770,7 +1711,6 @@ body.theme-zhuzhu .balloons { display:block; }
     <button class="btn primary" id="frAgain">再找一位</button>
 </div>
 
-<!-- 翻牌配对 -->
 <div class="mini" id="memory">
     <div class="mini-head">
         <button class="btn small" id="memQuit">返回</button>
@@ -1791,7 +1731,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 封面拼图 -->
 <div class="mini" id="puzzle">
     <div class="mini-head">
         <button class="btn small" id="pzQuit">返回</button>
@@ -1818,7 +1757,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 敲懵懵（打地鼠） -->
 <div class="mini" id="whack">
     <div class="mini-head">
         <button class="btn small" id="whQuit">返回</button>
@@ -1841,7 +1779,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 懵懵接接乐 -->
 <div class="mini" id="catch">
     <div class="mini-head">
         <button class="btn small" id="ctQuit">返回</button>
@@ -1866,7 +1803,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 连连看 -->
 <div class="mini" id="gameLink">
     <div class="mini-head">
         <button class="btn small" id="lnkQuit">返回</button>
@@ -1891,7 +1827,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 懵懵跳一跳 -->
 <div class="mini" id="jump">
     <div class="mini-head">
         <button class="btn small" id="jpQuit">返回</button>
@@ -1922,7 +1857,6 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
-<!-- 井字棋 -->
 <div class="mini" id="ttt">
     <div class="mini-head">
         <button class="btn small" id="tttQuit">返回</button>
@@ -1998,7 +1932,7 @@ body.theme-zhuzhu .balloons { display:block; }
 <div class="credit">开发者 QOoy</div>
 
 <script>
-/* ================= 工具 ================= */
+
 function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function shuffleArr(a){
     for(let i=a.length-1;i>0;i--){
@@ -2009,7 +1943,6 @@ function shuffleArr(a){
 }
 function wait(ms){ return new Promise(r=>setTimeout(r, ms)); }
 
-/* ================= 元素 ================= */
 const charEl = document.getElementById('char');
 const sceneEl = document.getElementById('scene');
 const couchEl = document.getElementById('couch');
@@ -2026,7 +1959,6 @@ const friendEl = document.getElementById('friend');
 const tttEl = document.getElementById('ttt');
 const tttRulesEl = document.getElementById('tttRules');
 
-/* ================= 角色尺寸 / 时间 ================= */
 function initChar(){
     const sz = Math.min(sceneEl.offsetWidth, sceneEl.offsetHeight)*0.24;
     charEl.style.width = sz+'px';
@@ -2048,13 +1980,11 @@ function updateStatus(){
     document.getElementById('status').textContent = g+' '+hh+':'+mm;
 }
 
-/* 昼夜 */
 function applyDayNight(){
     const h = new Date().getHours();
     document.body.classList.toggle('night', h < 6 || h >= 18);
 }
 
-/* 天气：手动选过就按选的来，没选（自动）时以现实中的一整天为标准切换，单数日下雨、双数日下雪 */
 let weatherPick = 'auto';
 try { weatherPick = localStorage.getItem('mm_weather') || 'auto'; } catch(e){}
 function applyWeather(){
@@ -2076,7 +2006,6 @@ function setWeather(w){
     applyWeather();
 }
 
-/* ================= 换人（天懵 / 陆陆） ================= */
 const MAIN_CHARS = [
     { img:'天懵/open.png',   name:'天懵',  theme:'meng',
       states:{ open:'天懵/open.png', close:'天懵/close.png', happy:'天懵/happy.png' },
@@ -2092,14 +2021,14 @@ const MAIN_CHARS = [
       poses:{ sitFrames:['百懵/sit.png','百懵/sit_happy.png'], sleep:'百懵/sleep.png' },
       keyRe:/yuki|千|折笠千斗/i, keyReply:'达令❤' }
 ];
-/* 各角色专辑封面：房间屏幕轮播与封面拼图共用 */
+
 const COVER_SETS = {
     meng: ['专辑封面/1.jpg','专辑封面/2.jpg','专辑封面/3.jpg','专辑封面/4.jpg','专辑封面/5.jpg','专辑封面/6.png','专辑封面/7.png'],
     lulu: ['陆陆专辑/1.jpg','陆陆专辑/2.jpg','陆陆专辑/3.jpg','陆陆专辑/4.jpg'],
     zhuzhu: ['猪猪懵专辑/1.jpg','猪猪懵专辑/2.jpg','猪猪懵专辑/3.jpg','猪猪懵专辑/4.jpg'],
     baimeng: ['百懵专辑/1.jpg','百懵专辑/2.jpg','百懵专辑/3.jpg','百懵专辑/4.jpg','百懵专辑/5.jpg']
 };
-/* 大相框 / 小相框：跟着角色切换 */
+
 const BIG_PIC = { meng:'相片1.png', lulu:'相片陆陆.jpg', zhuzhu:'猪猪懵/wall1.jpg', baimeng:'百懵/wall1.jpg' };
 const SMALL_PIC = { meng:'相片2.png', lulu:'相片2.png', zhuzhu:'猪猪懵/wall2.jpg', baimeng:'百懵/wall2.jpg' };
 let mainIdx = 0;
@@ -2114,14 +2043,14 @@ function applyMainChar(){
     document.getElementById('frMeImg').src = c.img;
     document.getElementById('ctMeImg').src = c.img;
     setupFaceLayers(c);
-    // 跳一跳等各小游戏的结算弹窗，角色图跟着主页当前角色走
+
     document.querySelectorAll('.mini-result img.jump').forEach(im=>{ im.src = c.img; });
     document.getElementById('rChar').src = c.img;
     document.getElementById('cTitle').textContent = '和' + c.name + '聊天';
     document.getElementById('mChat').textContent = '和' + c.name + '聊聊天';
     document.getElementById('mHouse').textContent = c.name + '的小屋';
     document.getElementById('frTip').textContent = '点门可以再换一位朋友来陪' + c.name;
-    // 换人按钮：每个按钮直接换成其余一位角色
+
     const n = MAIN_CHARS.length;
     const swBtns = [
         document.getElementById('mSwitch'),
@@ -2172,7 +2101,7 @@ function switchMainChar(evt){
 document.getElementById('mSwitch').addEventListener('click', switchMainChar);
 document.getElementById('mSwitch2').addEventListener('click', switchMainChar);
 document.getElementById('mSwitch3').addEventListener('click', switchMainChar);
-// 菜单标签页：互动 / 游戏 / 天气
+
 document.querySelectorAll('#menuTabs button').forEach(tab=>{
     tab.addEventListener('click', ()=>{
         document.querySelectorAll('#menuTabs button').forEach(b=>b.classList.toggle('on', b === tab));
@@ -2180,11 +2109,10 @@ document.querySelectorAll('#menuTabs button').forEach(tab=>{
     });
 });
 
-/* ================= 眨眼 / 表情（仅多态角色，如猪猪懵） ================= */
-let faceHappy = false;      // 开心表情优先级高于眨眼
+let faceHappy = false;
 let blinkTimer = null;
 let blinkCloseTimer = null;
-/* 表情图层：提前加载并解码，手机端眨眼只切图层，避免临时加载大图来不及显示 */
+
 const facePreloaded = {};
 function preloadFace(src){
     if(!src) return null;
@@ -2236,7 +2164,7 @@ function setFace(kind){
     const happyOn = kind === 'happy' && ready(happyL);
     closeL.classList.toggle('on', closeOn);
     happyL.classList.toggle('on', happyOn);
-    // 表情层显示时把底层立绘藏起来：几张图轮廓略有差异，叠在一起会露出"重影/阴影"
+
     base.style.opacity = (closeOn || happyOn) ? 0 : 1;
 }
 function clearBlinkTimers(){
@@ -2244,22 +2172,20 @@ function clearBlinkTimers(){
     clearTimeout(blinkCloseTimer); blinkCloseTimer = null;
 }
 function scheduleNextBlink(){
-    // 只清理"下一次眨眼"的定时器，绝不动正在执行的闭眼恢复定时器，
-    // 否则眼睛闭下去就睁不开，会一直像在睡觉。
+
     clearTimeout(blinkTimer); blinkTimer = null;
     const c = MAIN_CHARS[mainIdx];
     if(!c || !c.states) return;
-    // 没有闭眼图（close 与 open 相同）的角色不假装眨眼，改由 scheduleMicro 做微动作
+
     const canBlink = !!(c.states.close && c.states.close !== c.states.open);
-    const delay = 3000 + Math.random()*3000;   // 3~6 秒眨一次
+    const delay = 3000 + Math.random()*3000;
     blinkTimer = setTimeout(()=>{
-        // 只有站着时才闭眼；坐下 / 睡觉时用专属姿势图。无论哪种情况都要继续排下一次，
-        // 否则一旦坐下过，眨眼定时链就断了，站起来也不会再眨。
+
         if(canBlink && !faceHappy && charState === 'stand' && !idleOverlayOpen() && !document.hidden){
-            setFace('close');                  // 闭眼
+            setFace('close');
             blinkCloseTimer = setTimeout(()=>{
                 blinkCloseTimer = null;
-                if(!faceHappy) setFace('open'); // 闭眼片刻后睁眼，完成一次眨眼
+                if(!faceHappy) setFace('open');
             }, 150);
         }
         scheduleNextBlink();
@@ -2271,7 +2197,7 @@ function updateBlink(){
     const c = MAIN_CHARS[mainIdx];
     if(c && c.states){ setFace('open'); scheduleNextBlink(); }
 }
-/* 站立微动作：没有闭眼帧的角色，每隔几秒换一张近似的站姿图，像真人换了下重心/表情 */
+
 let microTimer = null, microBackTimer = null;
 function clearMicro(){
     clearTimeout(microTimer); microTimer = null;
@@ -2297,7 +2223,7 @@ function scheduleMicro(){
         }
     }, 2800 + Math.random()*2600);
 }
-// 被点 / 测运势 / 游戏胜利等会给角色加 happy 类，此时切到开心脸，结束后恢复睁眼
+
 new MutationObserver(()=>{
     const happy = charEl.classList.contains('happy');
     if(happy === faceHappy) return;
@@ -2308,7 +2234,6 @@ new MutationObserver(()=>{
     setFace(happy ? 'happy' : 'open');
 }).observe(charEl, { attributes:true, attributeFilter:['class'] });
 
-/* ================= 百懵：坐姿差分 / 睡觉呼吸与颜文字 ================= */
 let poseTimer = null, sleepBubbleTimer = null;
 function stopPoseFx(){
     clearInterval(poseTimer); poseTimer = null;
@@ -2325,7 +2250,7 @@ function startSleepBubble(){
     };
     sleepBubbleTimer = setTimeout(step, 700);
 }
-/* 根据当前站立 / 坐下 / 躺下状态切换百懵的专属姿势图 */
+
 function updatePose(){
     const c = MAIN_CHARS[mainIdx];
     const img = document.getElementById('charImg');
@@ -2342,7 +2267,7 @@ function updatePose(){
         let fi = 0;
         img.src = frames[0];
         setFace('open');
-        // 坐姿差分：几张图姿势不同，叠加会露出重影，所以直接轮换 src（已预加载，无闪烁）
+
         if(frames.length > 1){
             poseTimer = setInterval(()=>{
                 if(charState !== 'sit') return;
@@ -2351,7 +2276,7 @@ function updatePose(){
             }, 2200);
         }
     } else if(charState === 'lie'){
-        if(!c.poses.sleep){ img.src = c.img; return; }   // 没有睡姿图的角色沿用站立图
+        if(!c.poses.sleep){ img.src = c.img; return; }
         charEl.classList.add('pose-sleep');
         img.src = c.poses.sleep;
         setFace('open');
@@ -2361,7 +2286,6 @@ function updatePose(){
     }
 }
 
-/* ================= 运势 ================= */
 const LUCK_LEVELS = [
     {min:90, cls:'lvl-great', txt:'超级好运！'},
     {min:75, cls:'lvl-good',  txt:'运气不错～'},
@@ -2380,7 +2304,7 @@ const LUCK_COLORS = ["粉色","白色","浅蓝","金色","薰衣草紫","薄荷�
 const LUCK_NUMS = ["3","7","8","12","23","28","47"];
 
 function showFortune(){
-    /* 同一天固定：用日期做种子，换天才变 */
+
     const d = new Date();
     let seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
     seed = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
@@ -2426,7 +2350,6 @@ function showFortune(){
 }
 function hideFortune(){ fortuneEl.classList.remove('show'); }
 
-/* ================= 角色动作 / 走动 ================= */
 let charState = 'stand';   // stand / walk / sit / lie
 let charMoving = false;
 let idleTimer = null;
@@ -2511,7 +2434,7 @@ function tapChar(){
     charEl.classList.remove('tapped');
     void charEl.offsetWidth;
     charEl.classList.add('tapped');
-    // 摸一下就笑：短暂切到开心表情，过一会儿自己恢复
+
     if(charState === 'stand' && MAIN_CHARS[mainIdx] && MAIN_CHARS[mainIdx].states && MAIN_CHARS[mainIdx].states.happy){
         charEl.classList.add('happy');
         clearTimeout(tapHappyTimer);
@@ -2519,7 +2442,6 @@ function tapChar(){
     }
 }
 
-/* 悬停 / 触摸反应 */
 let lastTouchAt = 0;
 function spawnHeart(){
     const heart = document.createElement('div');
@@ -2546,7 +2468,6 @@ charEl.addEventListener('animationend', e=>{
     if(e.animationName === 'hover-wiggle') charEl.classList.remove('hovered');
 });
 
-/* 挂机 */
 function idleOverlayOpen(){
     return gameEl.classList.contains('open')
         || memoryEl.classList.contains('open')
@@ -2586,7 +2507,6 @@ function idleTick(){
     resetIdle();
 }
 
-/* ================= 挂机颜文字气泡 ================= */
 const charBubbleEl = document.createElement('div');
 charBubbleEl.className = 'char-bubble';
 charEl.appendChild(charBubbleEl);
@@ -2628,7 +2548,6 @@ function bubbleTick(){
     }, delay);
 }
 
-/* ================= 菜单 ================= */
 function showMenu(){ hideFortune(); hideChat(); menuEl.classList.add('show'); }
 function hideMenu(){ menuEl.classList.remove('show'); }
 function onCharTap(){
@@ -2649,7 +2568,6 @@ document.addEventListener('click', e=>{
 });
 window.addEventListener('resize', ()=>{ initChar(); });
 
-/* ================= 聊天 ================= */
 const cBody = document.getElementById('cBody');
 const cInput = document.getElementById('cInput');
 const CHAT_RULES = [
@@ -2734,7 +2652,7 @@ function openChat(){
 function hideChat(){ chatEl.classList.remove('show'); }
 function pickReply(t){
     const c = MAIN_CHARS[mainIdx];
-    // 专属关键词：目前只有百懵会对 yuki / 千 / 折笠千斗 有反应
+
     if(c && c.keyRe && c.keyRe.test(t)) return c.keyReply || '达令❤';
     for(let i=0;i<CHAT_RULES.length;i++){
         if(CHAT_RULES[i].re.test(t)) return rand(CHAT_RULES[i].replies);
@@ -2767,10 +2685,9 @@ document.querySelectorAll('.chat-canned button').forEach(b=>{
     b.addEventListener('click', ()=>sendChat(b.dataset.say));
 });
 
-/* ================= 找朋友 ================= */
 const FR_ME_LINES = ['～','^^','＞＜','(｡･ω･｡)','♡','…？','(*ﾉωﾉ)'];
 const FR_LINES = ['^^','(￣▽￣)','～♪','(*ﾟ▽ﾟ)ﾉ','(*´▽｀*)','（・ω・）','^^♪'];
-// 17号（陆陆）出场概率更高
+
 const FR_POOL = (function(){
     const a = [];
     for(let i=0;i<10;i++) a.push('17');
@@ -2808,7 +2725,6 @@ function startFriend(){
     frB1.classList.remove('show');
     frB2.classList.remove('show');
 
-    // 当前角色是陆陆时，避免朋友也抽到同一个角色
     const pool = mainIdx === 1 ? FR_POOL.filter(k=>k !== '17') : FR_POOL;
     const key = rand(pool);
     frFriendImg.src = '角色素材/'+key+'.png';
@@ -2837,7 +2753,6 @@ document.getElementById('frQuit').addEventListener('click', closeFriend);
 document.getElementById('frAgain').addEventListener('click', startFriend);
 frDoorEl.addEventListener('click', startFriend);
 
-/* ================= 消消乐 ================= */
 const G = {
     N: 6,
     TYPES: 6,
@@ -2920,7 +2835,7 @@ function buildBoard(){
         G.board[r] = [];
         for(let c=0;c<G.N;c++){
             let type = randType();
-            // 避免开局就出现三连
+
             let guard = 0;
             while(guard++ < 30){
                 const h = (c>=2 && G.board[r][c-1].type===type && G.board[r][c-2].type===type);
@@ -3185,7 +3100,6 @@ document.getElementById('gRefresh').addEventListener('click', ()=>{
 document.getElementById('rAgain').addEventListener('click', startGame);
 document.getElementById('rBack').addEventListener('click', closeGame);
 
-/* ================= 翻牌配对 ================= */
 const ALL_CHARS = ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18'];
 const memGridEl = document.getElementById('memGrid');
 const MEM = { first:null, lock:false, matched:0, flips:0, timer:null, round:0 };
@@ -3222,7 +3136,7 @@ function flipMem(el){
     if(MEM.lock || el.classList.contains('open') || el.classList.contains('done')) return;
     el.classList.add('open');
     if(!MEM.first){
-        /* 自愈：清掉任何残留的翻开卡，保证场上只有这一张待配对 */
+
         memGridEl.querySelectorAll('.mem-card.open:not(.done)').forEach(c=>{
             if(c !== el) c.classList.remove('open');
         });
@@ -3257,7 +3171,6 @@ document.getElementById('memQuit').addEventListener('click', closeMemory);
 document.getElementById('memAgain').addEventListener('click', startMemory);
 document.getElementById('memBack').addEventListener('click', closeMemory);
 
-/* ================= 封面拼图 ================= */
 const pzGridEl = document.getElementById('pzGrid');
 const PZ = { img:'', order:[], sel:null, moves:0, solved:false, round:0 };
 
@@ -3328,7 +3241,6 @@ document.getElementById('pzBack').addEventListener('click', closePuzzle);
 document.getElementById('pzRestart').addEventListener('click', ()=>startPuzzle(true));
 document.getElementById('pzNew').addEventListener('click', ()=>startPuzzle());
 
-/* ================= 敲懵懵（打地鼠） ================= */
 const whackEl = document.getElementById('whack');
 const whGridEl = document.getElementById('whGrid');
 const WH = { score:0, time:30, playing:false, clock:null, spawn:null, pops:[] };
@@ -3422,7 +3334,6 @@ document.getElementById('whQuit').addEventListener('click', closeWhack);
 document.getElementById('whAgain').addEventListener('click', startWhack);
 document.getElementById('whBack').addEventListener('click', closeWhack);
 
-/* ================= 懵懵接接乐 ================= */
 const catchEl = document.getElementById('catch');
 const ctStageEl = document.getElementById('ctStage');
 const ctMeEl = document.getElementById('ctMe');
@@ -3546,7 +3457,6 @@ document.getElementById('ctQuit').addEventListener('click', closeCatch);
 document.getElementById('ctAgain').addEventListener('click', startCatch);
 document.getElementById('ctBack').addEventListener('click', closeCatch);
 
-/* ================= 井字棋 ================= */
 const tttGridEl = document.getElementById('tttGrid');
 const TTT_DIFFS = {
     easy: { n:3, k:3 },
@@ -3561,7 +3471,7 @@ const TTT = {
     opp:null, oppRandom:false
 };
 function tttOpponent(){
-    // 所有懵懵都可以自选 / 随机抽对手
+
     if(TTT.opp != null && TTT.opp !== mainIdx) return MAIN_CHARS[TTT.opp];
     return MAIN_CHARS[(mainIdx + 1) % MAIN_CHARS.length];
 }
@@ -3650,7 +3560,7 @@ function tttOpen(){
     tttScore();
     tttUpdateDiff();
     tttEl.classList.add('open');
-    if(TTT.oppRandom) TTT.opp = null;   // 上次是随机抽的，重新进来再抽一次
+    if(TTT.oppRandom) TTT.opp = null;
     tttResolveOpp();
     tttBuildOppPicker();
     document.getElementById('tttRulesFirst').textContent =
@@ -3683,7 +3593,7 @@ function tttStartRps(){
     tttResolveOpp();
     tttUpdateOppPick();
     if(TTT.diff === 'hard' || TTT.diff === 'super'){
-        // 困难 / 超级难：AI 先手，不走猜拳
+
         const label = TTT.diff === 'super' ? '超级难' : '困难';
         TTT.phase = 'ready';
         TTT.over = true;
@@ -3735,7 +3645,7 @@ function tttStartBoard(first){
         document.getElementById('tttStatus').textContent = '轮到你啦 ^^';
     }
 }
-// 棋子图加载失败时自动重试一次，避免网络抖动留下破图
+
 tttGridEl.addEventListener('error', e=>{
     const img = e.target;
     if(!img || img.tagName !== 'IMG' || img.dataset.retried) return;
@@ -3753,12 +3663,11 @@ function tttPreload(src){
 function tttRender(){
     const meImg = MAIN_CHARS[mainIdx].img;
     const opImg = tttOpponent().img;
-    // 预先加载两种棋子图，避免落子时才开始下载大图
+
     tttPreload(meImg); tttPreload(opImg);
     Array.from(tttGridEl.children).forEach((c,i)=>{
         const v = TTT.board[i];
-        // 只在棋子变化时重建该格，避免每走一步把所有格子重刷、
-        // 导致正在加载的图片请求被中断而显示成破图
+
         const key = v || '';
         if(c.dataset.v !== key){
             c.dataset.v = key;
@@ -3795,7 +3704,7 @@ function tttChooseAi(){
     for(let i=0;i<b.length;i++) if(!b[i]) empty.push(i);
     if(!empty.length) return -1;
     if(TTT.diff === 'easy'){
-        // 简单：大部分时候随机落子，只有一定概率抓胜机或堵截，给玩家留破绽
+
         if(Math.random() < 0.4){
             for(const i of empty){ b[i] = 'opp'; const w = tttWinner(b); b[i] = ''; if(w === 'opp') return i; }
         }
@@ -3804,11 +3713,11 @@ function tttChooseAi(){
         }
         return rand(empty);
     }
-    // 中等 / 困难：先保证必胜、必堵
+
     for(const i of empty){ b[i] = 'opp'; const w = tttWinner(b); b[i] = ''; if(w === 'opp') return i; }
     for(const i of empty){ b[i] = 'me';  const w = tttWinner(b); b[i] = ''; if(w === 'me')  return i; }
     if(TTT.diff === 'mid'){
-        // 中等：会抢双威胁，也会堵双威胁，其余时候偏进攻
+
         const r = Math.random();
         if(r < 0.3){
             for(const i of empty){
@@ -3850,7 +3759,7 @@ function tttChooseAi(){
         }
         return rand(empty);
     }
-    // 困难 / 超级难：Alpha-Beta 搜索 + 威胁评估，提前化解玩家的双威胁
+
     const isSuper = TTT.diff === 'super';
     TTT.nodes = 0;
     TTT.nodeCap = isSuper ? 40000 : 15000;
@@ -4066,7 +3975,7 @@ document.getElementById('tttRulesOk').addEventListener('click', ()=>{
     if(TTT.phase === 'ready') tttStartBoard('opp');
 });
 document.getElementById('tttRulesBack').addEventListener('click', tttClose);
-/* 百懵挑选 / 随机抽取对手 */
+
 document.getElementById('tttOppBtns').addEventListener('click', e=>{
     const b = e.target.closest('button');
     if(!b) return;
@@ -4115,7 +4024,6 @@ document.querySelectorAll('.ttt-rps-btns button').forEach(b=>{
     b.addEventListener('click', ()=>tttRps(b.dataset.rps));
 });
 
-/* ================= 连连看 ================= */
 const LNK = {
     rows: 6, cols: 6, w: 8,
     board: [], sel: -1, score: 0, remaining: 0,
@@ -4284,7 +4192,6 @@ document.getElementById('lnkBack').addEventListener('click', closeLink);
 document.getElementById('lnkRestart').addEventListener('click', lnkReset);
 document.getElementById('lnkAgain').addEventListener('click', lnkReset);
 
-/* ================= 懵懵跳一跳 ================= */
 const jpCanvas = document.getElementById('jpCanvas');
 const jpCtx = jpCanvas.getContext('2d');
 const JP = {
@@ -4444,7 +4351,7 @@ function jpStep(dt){
         c.x += c.vx*dt;
         c.vy += 1700*dt;
         c.y += c.vy*dt;
-        /* 只有从平台上方落下并越过台面时才判定落地，避免掉进缝隙后又被后面的平台接住 */
+
         if(c.vy > 0 && prevY <= JP.groundY && c.y >= JP.groundY){
             const i = jpPlatformAt(c.x);
             if(i >= 0){
@@ -4674,12 +4581,10 @@ document.getElementById('jpBack').addEventListener('click', closeJump);
 document.getElementById('jpStart').addEventListener('click', jpStartGame);
 document.getElementById('jpAgain').addEventListener('click', jpStartGame);
 
-/* ================= 菜单事件 ================= */
 document.getElementById('mChat').addEventListener('click', ()=>{ hideMenu(); hideFortune(); openChat(); resetIdle(); });
 document.getElementById('mFortune').addEventListener('click', ()=>{ hideMenu(); hideChat(); showFortune(); resetIdle(); });
 document.getElementById('fClose').addEventListener('click', hideFortune);
 
-/* ================= 电视轮播 ================= */
 let tvImgs = [];
 let tvIdx = 0;
 function setTvCovers(list){
@@ -4695,7 +4600,6 @@ setInterval(()=>{
     tvImgs[tvIdx].classList.add('on');
 }, 3200);
 
-/* ================= 启动 ================= */
 document.addEventListener('pointerdown', resetIdle, true);
 applyMainChar();
 initChar();
