@@ -232,7 +232,7 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
 .couch-pillow.p1 { left:35px; }
 .couch-pillow.p2 { right:35px; }
 
-.bed { position:absolute; bottom:22%; left:24%; width:180px; height:84px; z-index:3; cursor:pointer; }
+.bed { position:absolute; bottom:22%; left:24%; width:180px; height:84px; z-index:3; cursor:pointer; transform:scale(1.12); transform-origin:left bottom; }
 .bed-headboard {
     position:absolute; left:0; bottom:0;
     width:22px; height:84px;
@@ -348,9 +348,17 @@ body.night.weather-rain .window .moon, body.night.weather-rain .window .star { o
     transform-origin:center bottom;
     transition:left 0.6s ease-out, bottom 0.6s ease-out;
 }
-#char img { display:block; width:100%; height:100%; pointer-events:none; }
+#char > img {
+    position:absolute; left:0; bottom:0;
+    display:block; width:100%; height:var(--stand-height, 100%);
+    object-fit:contain; object-position:center bottom; pointer-events:none;
+}
+#char.sitting > img { height:var(--sit-height, 82%); }
+#char.pose-sleep > img {
+    width:var(--sleep-width, 100%); height:85%; left:0; right:0; margin:auto;
+}
 
-#char img.face-layer { position:absolute; inset:0; opacity:0; }
+#char img.face-layer { opacity:0; }
 #char img.face-layer.on { opacity:1; }
 
 .char-bubble {
@@ -412,14 +420,14 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 
 @keyframes lie-down {
     0%   { transform:translateY(0) scale(1, 1); }
-    60%  { transform:translateY(30%) scale(1.1, 0.55); }
-    80%  { transform:translateY(32%) scale(0.95, 0.58); }
-    100% { transform:translateY(32%) scale(1, 0.55); }
+    60%  { transform:scale(1.1, 0.55); }
+    80%  { transform:scale(0.95, 0.58); }
+    100% { transform:scale(1, 0.55); }
 }
 #char.lying-out { animation: lie-down 0.9s cubic-bezier(.4,0,.2,1) forwards; }
 @keyframes lie-breathe {
-    0%, 100% { transform:translateY(32%) scale(1, 0.55); }
-    50%      { transform:translateY(30%) scale(1.02, 0.57); }
+    0%, 100% { transform:scale(1, 0.55); }
+    50%      { transform:scale(1.02, 0.57); }
 }
 #char.lying-breathe { animation: lie-breathe 4s ease-in-out infinite; }
 
@@ -436,8 +444,8 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     animation:sleep-breathe 4.6s ease-in-out infinite;
 }
 @keyframes sleep-breathe {
-    0%, 100% { transform:scale(1.28, 1.28); }
-    50%      { transform:scale(1.31, 1.35); }
+    0%, 100% { transform:scale(1, 1); }
+    50%      { transform:scale(1.02, 1.04); }
 }
 
 @keyframes tap-pop {
@@ -763,6 +771,18 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     box-sizing:border-box;
 }
 .mini.open { display:flex; }
+.round-controls {
+    width:100%; max-width:430px; flex:none; display:flex;
+    justify-content:flex-end; gap:6px; margin:0 0 4px;
+}
+.round-controls .btn { padding:4px 10px; }
+.game-pause {
+    position:fixed; inset:0; z-index:100;
+    display:grid; place-items:center;
+    background:rgba(85,38,59,.34);
+}
+.game-pause[hidden] { display:none; }
+.pause-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 .mini-head { width:100%; max-width:430px; display:flex; align-items:center; gap:8px; margin-bottom:4px; }
 .mini-head .mini-title { font-size:15px; font-weight:bold; color:#f48fb1; }
 .mini-head .btn.small { padding:4px 10px; font-size:12px; }
@@ -930,14 +950,25 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
     position:absolute; left:12%; right:12%; bottom:6%; height:16%;
     background:#e9c2cf; border-radius:50%;
 }
-.wh-hole img {
-    position:absolute; left:50%; bottom:-100%;
-    transform:translateX(-50%);
-    width:78%;
-    transition:bottom 0.18s ease;
+.wh-sprite {
+    position:absolute; left:0; right:0; bottom:8%;
+    height:76%;
+    visibility:hidden;
+    z-index:1;
     cursor:pointer;
 }
-.wh-hole.up img { bottom:8%; }
+.wh-sprite img {
+    position:absolute; left:50%; bottom:0;
+    width:auto; height:var(--sprite-height);
+    transform:translate(var(--sprite-x), var(--sprite-y));
+}
+.wh-hole.up .wh-sprite {
+    visibility:visible;
+    animation:wh-rise 0.18s ease-out;
+}
+@keyframes wh-rise {
+    from { transform:translateY(115%); }
+}
 #whStart, #ctStart { margin-top:12px; }
 
 .ct-stage {
@@ -1330,8 +1361,8 @@ body.theme-zhuzhu .balloons { display:block; }
         border-width:4px; outline-width:2px;
     }
 
-    .couch { right:2%; transform:scale(0.58); transform-origin:100% 100%; }
-    .bed { left:25%; transform:scale(0.6); transform-origin:0% 100%; }
+    .couch { right:2%; transform:scale(0.66); transform-origin:100% 100%; }
+    .bed { left:25%; transform:scale(0.70); transform-origin:0% 100%; }
     .table { left:8%; transform:scale(0.56); transform-origin:0% 100%; }
     .shelf { left:1.5%; transform:scale(0.66); transform-origin:0% 100%; }
     .plant { left:56%; transform:scale(0.65); transform-origin:50% 100%; }
@@ -1427,10 +1458,12 @@ body.theme-zhuzhu .balloons { display:block; }
 }
 @media (max-width: 450px) {
     .plant { display:none; }
+    .couch { transform:scale(0.62); }
+    .bed { left:22%; transform:scale(0.67); }
 }
 @media (max-width: 340px) {
-    .couch { right:1%; transform:scale(0.54); }
-    .bed { left:22%; transform:scale(0.56); }
+    .couch { right:1%; transform:scale(0.60); }
+    .bed { left:22%; transform:scale(0.63); }
     .table { left:6%; transform:scale(0.52); }
     .shelf { left:1%; transform:scale(0.6); }
 }
@@ -1941,7 +1974,56 @@ function shuffleArr(a){
     }
     return a;
 }
-function wait(ms){ return new Promise(r=>setTimeout(r, ms)); }
+function createGameClock(){
+    const tasks = new Set();
+    let paused = false;
+
+    function schedule(task){
+        task.due = performance.now() + task.remaining;
+        task.handle = setTimeout(()=>{
+            if(task.interval){
+                task.remaining = task.interval;
+                schedule(task);
+            } else {
+                tasks.delete(task);
+            }
+            task.callback();
+        }, task.remaining);
+    }
+    function add(callback, delay, interval = 0){
+        const task = {callback, interval, remaining:delay};
+        tasks.add(task);
+        if(!paused) schedule(task);
+        return task;
+    }
+    function cancel(task){
+        if(tasks.delete(task)) clearTimeout(task.handle);
+    }
+    return {
+        get paused(){ return paused; },
+        after: add,
+        every: (callback, delay)=>add(callback, delay, delay),
+        cancel,
+        clear(){ tasks.forEach(cancel); },
+        pause(){
+            paused = true;
+            const now = performance.now();
+            tasks.forEach(task=>{
+                clearTimeout(task.handle);
+                task.remaining = Math.max(0, task.due - now);
+            });
+        },
+        resume(){
+            paused = false;
+            tasks.forEach(schedule);
+        }
+    };
+}
+const gameClocks = Object.fromEntries(
+    ['game','memory','puzzle','whack','catch','gameLink','jump','ttt']
+        .map(id=>[id, createGameClock()])
+);
+function wait(ms){ return new Promise(resolve=>gameClocks.game.after(resolve, ms)); }
 
 const charEl = document.getElementById('char');
 const sceneEl = document.getElementById('scene');
@@ -1960,11 +2042,21 @@ const tttEl = document.getElementById('ttt');
 const tttRulesEl = document.getElementById('tttRules');
 
 function initChar(){
-    const sz = Math.min(sceneEl.offsetWidth, sceneEl.offsetHeight)*0.24;
-    charEl.style.width = sz+'px';
-    charEl.style.height = (sz*1.17)+'px';
-    charEl.style.left = '46%';
-    charEl.style.bottom = '22%';
+    const couch = couchEl.getBoundingClientRect();
+    const bed = bedEl.getBoundingClientRect();
+    const size = Math.min(sceneEl.clientHeight * .24, couch.width * .71, bed.width * .88);
+    const character = MAIN_CHARS[mainIdx];
+    charEl.style.width = Math.min(bed.width * .83, couch.width * .74) + 'px';
+    charEl.style.height = size + 'px';
+    charEl.style.setProperty('--stand-height', (size * character.standScale) + 'px');
+    charEl.style.setProperty('--sit-height', (size * character.sitScale) + 'px');
+    charEl.style.setProperty('--sleep-width', (bed.width * .68) + 'px');
+    if(charMoving) return;
+    const spot = charState === 'sit' ? furnitureSpot(couchEl, 'sofa')
+        : charState === 'lie' ? furnitureSpot(bedEl, 'bed') : floorSpot();
+    charEl.style.transition = 'none';
+    charEl.style.left = spot.x + 'px';
+    charEl.style.bottom = spot.bottom + 'px';
 }
 
 function updateStatus(){
@@ -2007,16 +2099,16 @@ function setWeather(w){
 }
 
 const MAIN_CHARS = [
-    { img:'天懵/open.png',   name:'天懵',  theme:'meng',
+    { img:'天懵/open.png',   name:'天懵',  theme:'meng', standScale:1.03, sitScale:.80,
       states:{ open:'天懵/open.png', close:'天懵/close.png', happy:'天懵/happy.png' },
       poses:{ sitFrames:['天懵/sit1.png','天懵/sit2.png','天懵/sit3.png'], sleep:'天懵/sleep.png' } },
-    { img:'陆陆/open.png', name:'陆陆',  theme:'lulu',
+    { img:'陆陆/open.png', name:'陆陆',  theme:'lulu', standScale:1.03, sitScale:.80,
       states:{ open:'陆陆/open.png', close:'陆陆/open.png', happy:'陆陆/happy.png' },
       poses:{ sitFrames:['陆陆/sit.png'], sleep:'陆陆/sleep.png' },
       microFrames:['陆陆/open3.png','陆陆/open3.png','陆陆/open2.png','陆陆/surprise.png','陆陆/happy.png'] },
-    { img:'猪猪懵/open.png', name:'猪猪懵', theme:'zhuzhu',
+    { img:'猪猪懵/open.png', name:'猪猪懵', theme:'zhuzhu', standScale:1.00, sitScale:.73,
       states:{ open:'猪猪懵/open.png', close:'猪猪懵/close.png', happy:'猪猪懵/happy.png' } },
-    { img:'百懵/open.png',   name:'百懵',  theme:'baimeng',
+    { img:'百懵/open.png',   name:'百懵',  theme:'baimeng', standScale:1.00, sitScale:.78,
       states:{ open:'百懵/open.png', close:'百懵/close.png' },
       poses:{ sitFrames:['百懵/sit.png','百懵/sit_happy.png'], sleep:'百懵/sleep.png' },
       keyRe:/yuki|千|折笠千斗/i, keyReply:'达令❤' }
@@ -2039,7 +2131,9 @@ try {
 
 function applyMainChar(){
     const c = MAIN_CHARS[mainIdx];
-    document.getElementById('charImg').src = c.img;
+    const portrait = document.getElementById('charImg');
+    portrait.src = c.img;
+    portrait.alt = c.name;
     document.getElementById('frMeImg').src = c.img;
     document.getElementById('ctMeImg').src = c.img;
     setupFaceLayers(c);
@@ -2084,6 +2178,7 @@ function applyMainChar(){
     else if(c.theme === 'baimeng') document.body.classList.add('theme-baimeng');
     updateBlink();
     updatePose();
+    initChar();
     scheduleMicro();
 }
 function switchMainChar(evt){
@@ -2392,13 +2487,11 @@ function floorSpot(){
 }
 function furnitureSpot(el, mode){
     const s = sceneEl.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    const cw = charEl.offsetWidth;
-    const x = (r.left - s.left + r.width/2) - cw/2;
-    const bottom = (mode === 'sofa')
-        ? s.height - (r.top - s.top + r.height*0.45)
-        : s.height - (r.top - s.top + 8);
-    return { x, bottom };
+    const surface = el.querySelector(mode === 'sofa' ? '.couch-body' : '.bed-mattress');
+    const r = surface.getBoundingClientRect();
+    const x = r.left - s.left + r.width / 2 - charEl.offsetWidth / 2;
+    const y = r.top + r.height * (mode === 'sofa' ? .16 : .28);
+    return {x, bottom:s.bottom - y};
 }
 
 function goFloor(){
@@ -2700,8 +2793,10 @@ const frFriendImg = document.getElementById('frFriendImg');
 const frB1 = document.getElementById('frBubble1');
 const frB2 = document.getElementById('frBubble2');
 let frTimers = [];
+let frRound = 0;
 
 function frClear(){
+    frRound++;
     frTimers.forEach(t=>clearTimeout(t));
     frTimers = [];
 }
@@ -2716,18 +2811,26 @@ function openFriend(){
 function closeFriend(){
     frClear();
     friendEl.classList.remove('open');
+    frFriendEl.classList.remove('in');
     resetIdle();
 }
-function startFriend(){
+async function startFriend(){
     frClear();
+    const round = frRound;
     frDoorEl.classList.remove('open');
     frFriendEl.classList.remove('in');
     frB1.classList.remove('show');
     frB2.classList.remove('show');
 
+    // Keep the previous portrait in place until its exit transitions finish.
+    await Promise.allSettled(frFriendEl.getAnimations().map(animation=>animation.finished));
+    if(round !== frRound) return;
+
     const pool = mainIdx === 1 ? FR_POOL.filter(k=>k !== '17') : FR_POOL;
     const key = rand(pool);
     frFriendImg.src = '角色素材/'+key+'.png';
+    try { await frFriendImg.decode(); } catch(e){}
+    if(round !== frRound) return;
 
     frLater(()=>frDoorEl.classList.add('open'), 350);
     frLater(()=>frFriendEl.classList.add('in'), 700);
@@ -2979,7 +3082,7 @@ async function resolveAll(tk){
             if(t){
                 t.el.classList.add('pop');
                 const el = t.el;
-                setTimeout(()=>el.remove(), 200);
+                gameClocks.game.after(()=>el.remove(), 200);
                 G.board[r][c] = null;
             }
         });
@@ -3064,7 +3167,8 @@ function startGame(){
     updateHUD();
     pickPalette();
     buildBoard();
-    setTimeout(()=>{ G.busy = false; }, 420);
+    const round = G.token;
+    gameClocks.game.after(()=>{ if(round === G.token) G.busy = false; }, 420);
 }
 function closeGame(){
     gameEl.classList.remove('open');
@@ -3116,7 +3220,7 @@ function closeMemory(){
 }
 function startMemory(){
     MEM.round++;
-    if(MEM.timer){ clearTimeout(MEM.timer); MEM.timer = null; }
+    if(MEM.timer){ gameClocks.memory.cancel(MEM.timer); MEM.timer = null; }
     MEM.first = null; MEM.lock = false; MEM.matched = 0; MEM.flips = 0;
     document.getElementById('memFlips').textContent = '0';
     document.getElementById('memResult').classList.remove('show');
@@ -3152,12 +3256,12 @@ function flipMem(el){
         MEM.matched++;
         if(MEM.matched === 6){
             const rd = MEM.round;
-            setTimeout(()=>{ if(rd === MEM.round) document.getElementById('memResult').classList.add('show'); }, 420);
+            gameClocks.memory.after(()=>{ if(rd === MEM.round) document.getElementById('memResult').classList.add('show'); }, 420);
         }
     }else{
         MEM.lock = true;
         const round = MEM.round;
-        MEM.timer = setTimeout(()=>{
+        MEM.timer = gameClocks.memory.after(()=>{
             if(round !== MEM.round) return;
             MEM.timer = null;
             if(!a.classList.contains('done')) a.classList.remove('open');
@@ -3231,7 +3335,7 @@ function pzTileClick(i){
     if(PZ.order.every((p,k)=>p===k)){
         PZ.solved = true;
         const rd = PZ.round;
-        setTimeout(()=>{ if(rd === PZ.round) document.getElementById('pzResult').classList.add('show'); }, 380);
+        gameClocks.puzzle.after(()=>{ if(rd === PZ.round) document.getElementById('pzResult').classList.add('show'); }, 380);
     }
 }
 document.getElementById('mPuzzle').addEventListener('click', openPuzzle);
@@ -3243,15 +3347,36 @@ document.getElementById('pzNew').addEventListener('click', ()=>startPuzzle());
 
 const whackEl = document.getElementById('whack');
 const whGridEl = document.getElementById('whGrid');
-const WH = { score:0, time:30, playing:false, clock:null, spawn:null, pops:[] };
+const WH = { score:0, time:30, playing:false, clock:null, spawn:null, pops:new Map() };
 const WH_TARGET = 15;
+// PNGs 1–18: image height, horizontal offset and bottom padding as percentages.
+const WH_SPRITE_BOUNDS = [
+    [103.00, -50.91, 2.92],
+    [121.84, -49.83, 6.84],
+    [115.83, -50.00, 4.80],
+    [104.72, -46.99, 4.51],
+    [124.92, -49.23, 6.22],
+    [116.47, -56.16, 6.82],
+    [101.42, -51.10, 0.28],
+    [117.43, -50.00, 6.81],
+    [100.00, -50.13, 0.00],
+    [112.68, -51.15, 6.02],
+    [109.90, -48.15, 7.43],
+    [105.69, -46.14, 5.39],
+    [116.99, -41.85, 10.71],
+    [113.53, -53.51, 11.92],
+    [106.79, -46.45, 0.51],
+    [109.72, -54.68, 0.93],
+    [101.42, -51.10, 0.28],
+    [100.31, -50.18, 0.21],
+];
 
 function buildWhackGrid(){
     whGridEl.innerHTML = '';
     for(let i=0;i<9;i++){
         const hole = document.createElement('div');
         hole.className = 'wh-hole';
-        hole.innerHTML = '<img src="角色素材/1.png" alt="">';
+        hole.innerHTML = '<div class="wh-sprite"><img alt=""></div>';
         hole.addEventListener('click', ()=>whackHit(hole));
         whGridEl.appendChild(hole);
     }
@@ -3275,9 +3400,9 @@ function closeWhack(){
 }
 function stopWhack(){
     WH.playing = false;
-    clearInterval(WH.clock); WH.clock = null;
-    clearTimeout(WH.spawn); WH.spawn = null;
-    WH.pops.forEach(t=>clearTimeout(t)); WH.pops = [];
+    gameClocks.whack.cancel(WH.clock); WH.clock = null;
+    gameClocks.whack.cancel(WH.spawn); WH.spawn = null;
+    WH.pops.forEach(timer=>gameClocks.whack.cancel(timer)); WH.pops.clear();
     whGridEl.querySelectorAll('.wh-hole').forEach(h=>h.classList.remove('up'));
 }
 function startWhack(){
@@ -3288,7 +3413,7 @@ function startWhack(){
     document.getElementById('whResult').classList.remove('show');
     document.getElementById('whStart').style.display = 'none';
 
-    WH.clock = setInterval(()=>{
+    WH.clock = gameClocks.whack.every(()=>{
         WH.time--;
         document.getElementById('whTime').textContent = WH.time;
         if(WH.time <= 0) endWhack();
@@ -3301,20 +3426,25 @@ function whackSpawn(){
     if(holes.length){
         const hole = rand(holes);
         const img = hole.querySelector('img');
-        img.src = '角色素材/' + rand(ALL_CHARS) + '.png';
-        hole.dataset.hit = '0';
+        const character = rand(ALL_CHARS);
+        const [height, x, y] = WH_SPRITE_BOUNDS[Number(character) - 1];
+        img.style.setProperty('--sprite-height', height + '%');
+        img.style.setProperty('--sprite-x', x + '%');
+        img.style.setProperty('--sprite-y', y + '%');
+        img.src = '角色素材/' + character + '.png';
         hole.classList.add('up');
-        WH.pops.push(setTimeout(()=>{
-            if(hole.classList.contains('up') && hole.dataset.hit === '0') hole.classList.remove('up');
+        WH.pops.set(hole, gameClocks.whack.after(()=>{
+            hole.classList.remove('up');
+            WH.pops.delete(hole);
         }, 820 + Math.random()*450));
     }
-    WH.spawn = setTimeout(whackSpawn, 520 + Math.random()*380);
+    WH.spawn = gameClocks.whack.after(whackSpawn, 520 + Math.random()*380);
 }
 function whackHit(hole){
     if(!WH.playing) return;
     if(!hole.classList.contains('up')) return;
-    if(hole.dataset.hit === '1') return;
-    hole.dataset.hit = '1';
+    gameClocks.whack.cancel(WH.pops.get(hole));
+    WH.pops.delete(hole);
     hole.classList.remove('up');
     WH.score++;
     document.getElementById('whScore').textContent = WH.score;
@@ -3361,8 +3491,8 @@ function closeCatch(){
 function stopCatch(){
     CT.playing = false;
     cancelAnimationFrame(CT.raf); CT.raf = 0;
-    clearTimeout(CT.spawn); CT.spawn = null;
-    clearInterval(CT.clock); CT.clock = null;
+    gameClocks.catch.cancel(CT.spawn); CT.spawn = null;
+    gameClocks.catch.cancel(CT.clock); CT.clock = null;
     CT.items.forEach(o=>o.el.remove());
     CT.items = [];
 }
@@ -3378,7 +3508,7 @@ function startCatch(){
     CT.meX = w/2;
     ctMeEl.style.left = CT.meX + 'px';
 
-    CT.clock = setInterval(()=>{
+    CT.clock = gameClocks.catch.every(()=>{
         CT.time--;
         document.getElementById('ctTime').textContent = CT.time;
         if(CT.time <= 0) endCatch();
@@ -3390,8 +3520,8 @@ function startCatch(){
         if(!CT.playing) return;
         const dt = Math.min(0.05, (now - last)/1000);
         last = now;
-        ctStep(dt);
-        CT.raf = requestAnimationFrame(loop);
+        if(!gameClocks.catch.paused) ctStep(dt);
+        if(CT.playing) CT.raf = requestAnimationFrame(loop);
     };
     CT.raf = requestAnimationFrame(loop);
 }
@@ -3406,7 +3536,7 @@ function ctSpawn(){
     el.style.top = '-40px';
     ctStageEl.appendChild(el);
     CT.items.push({ el:el, x:x, y:-40, vy:130 + Math.random()*90 });
-    CT.spawn = setTimeout(ctSpawn, 620);
+    CT.spawn = gameClocks.catch.after(ctSpawn, 620);
 }
 function ctStep(dt){
     const H = ctStageEl.clientHeight;
@@ -3441,7 +3571,7 @@ function endCatch(){
     document.getElementById('ctStart').style.display = 'block';
 }
 function ctMoveTo(clientX){
-    if(!CT.playing) return;
+    if(!CT.playing || gameClocks.catch.paused) return;
     const rect = ctStageEl.getBoundingClientRect();
     const w = rect.width;
     let x = clientX - rect.left;
@@ -3574,7 +3704,7 @@ function tttOpen(){
     resetIdle();
 }
 function tttClose(){
-    clearTimeout(TTT.timer);
+    gameClocks.ttt.cancel(TTT.timer);
     TTT.over = true;
     TTT.phase = 'idle';
     tttEl.classList.remove('open');
@@ -3588,7 +3718,7 @@ function tttModeName(){
     return TTT.diff === 'easy' ? '井字棋' : TTT.diff === 'mid' ? '四子棋' : TTT.diff === 'super' ? '超级五子棋' : '五子棋';
 }
 function tttStartRps(){
-    clearTimeout(TTT.timer);
+    gameClocks.ttt.cancel(TTT.timer);
     TTT.round++;
     tttResolveOpp();
     tttUpdateOppPick();
@@ -3640,7 +3770,7 @@ function tttStartBoard(first){
         TTT.busy = true;
         document.getElementById('tttStatus').textContent = tttOpponent().name + ' 先走…';
         tttRender();
-        TTT.timer = setTimeout(tttAiMove, 650);
+        TTT.timer = gameClocks.ttt.after(tttAiMove, 650);
     }else{
         document.getElementById('tttStatus').textContent = '轮到你啦 ^^';
     }
@@ -3651,7 +3781,7 @@ tttGridEl.addEventListener('error', e=>{
     if(!img || img.tagName !== 'IMG' || img.dataset.retried) return;
     img.dataset.retried = '1';
     const src = img.src;
-    setTimeout(()=>{ img.src = ''; img.src = src; }, 300);
+    gameClocks.ttt.after(()=>{ img.src = ''; img.src = src; }, 300);
 }, true);
 const tttImgCache = {};
 function tttPreload(src){
@@ -3685,7 +3815,7 @@ function tttPlay(i){
     TTT.busy = true;
     tttRender();
     document.getElementById('tttStatus').textContent = tttOpponent().name + ' 思考中…';
-    TTT.timer = setTimeout(tttAiMove, 420);
+    TTT.timer = gameClocks.ttt.after(tttAiMove, 420);
 }
 function tttAiMove(){
     if(TTT.over || TTT.phase !== 'play') return;
@@ -3902,7 +4032,7 @@ function tttCheckEnd(){
 function tttFinish(res){
     TTT.over = true;
     TTT.busy = false;
-    clearTimeout(TTT.timer);
+    gameClocks.ttt.cancel(TTT.timer);
     tttRender();
     if(res === 'me') TTT.win++;
     else if(res === 'draw') TTT.draw++;
@@ -3930,7 +4060,7 @@ function tttFinish(res){
         document.getElementById('tttStatus').textContent = '输了，再来一局？';
     }
     const rd = TTT.round;
-    setTimeout(()=>{ if(rd === TTT.round) document.getElementById('tttResult').classList.add('show'); }, 380);
+    gameClocks.ttt.after(()=>{ if(rd === TTT.round) document.getElementById('tttResult').classList.add('show'); }, 380);
 }
 function tttScore(){
     document.getElementById('tttWin').textContent = TTT.win;
@@ -3958,7 +4088,7 @@ function tttRps(choice){
     }
     TTT.phase = 'starting';
     const rd = TTT.round;
-    setTimeout(()=>{
+    gameClocks.ttt.after(()=>{
         if(rd === TTT.round && TTT.phase === 'starting') tttStartBoard(first);
     }, 950);
 }
@@ -4097,6 +4227,7 @@ function lnkRender(){
     document.getElementById('lnkLeft').textContent = (LNK.remaining/2) + ' 对';
 }
 function lnkReset(){
+    gameClocks.gameLink.clear();
     const pool = [];
     for(let i=1;i<=17;i++) pool.push(String(i));
     lnkShuffle(pool);
@@ -4147,7 +4278,7 @@ function lnkPick(i){
         LNK.remaining -= 2;
         grid.querySelectorAll('.lnk-cell[data-i="' + first + '"], .lnk-cell[data-i="' + i + '"]').forEach(el=>el.classList.add('gone'));
         document.getElementById('lnkScore').textContent = LNK.score;
-        setTimeout(()=>{
+        gameClocks.gameLink.after(()=>{
             LNK.board[i] = 0;
             LNK.busy = false;
             lnkRender();
@@ -4162,7 +4293,7 @@ function lnkPick(i){
     }else{
         LNK.busy = true;
         grid.querySelectorAll('.lnk-cell[data-i="' + first + '"], .lnk-cell[data-i="' + i + '"]').forEach(el=>el.classList.add('bad'));
-        setTimeout(()=>{
+        gameClocks.gameLink.after(()=>{
             LNK.busy = false;
             LNK.sel = i;
             lnkRender();
@@ -4316,6 +4447,7 @@ function closeJump(){
     resetIdle();
 }
 function jpChargeStart(e){
+    if(gameClocks.jump.paused) return;
     if(e && e.cancelable) e.preventDefault();
     if(!JP.running || JP.charging || JP.char.air || JP.over) return;
     JP.charging = true;
@@ -4323,7 +4455,7 @@ function jpChargeStart(e){
     JP.chargeAt = performance.now();
 }
 function jpChargeEnd(){
-    if(!JP.charging) return;
+    if(!JP.charging || gameClocks.jump.paused) return;
     JP.charging = false;
     JP.charge = Math.min(1, (performance.now() - JP.chargeAt)/1100);
     const c = Math.max(0.06, JP.charge);
@@ -4339,8 +4471,10 @@ function jpLoop(now){
     if(dt > 0.05) dt = 0.05;
     if(dt < 0) dt = 0;
     JP.last = now;
-    jpStep(dt);
-    jpDraw();
+    if(!gameClocks.jump.paused){
+        jpStep(dt);
+        jpDraw();
+    }
     if(JP.running) JP.raf = requestAnimationFrame(jpLoop);
 }
 function jpStep(dt){
@@ -4600,9 +4734,85 @@ setInterval(()=>{
     tvImgs[tvIdx].classList.add('on');
 }, 3200);
 
+function installGameControls(id, restart, quit, restartId){
+    const panel = document.getElementById(id);
+    const clock = gameClocks[id];
+    const bar = document.createElement('div');
+    bar.className = 'round-controls';
+    bar.innerHTML = '<button type="button" class="btn small">暂停</button>';
+    const pauseButton = bar.firstElementChild;
+    const restartButton = restartId ? document.getElementById(restartId) : document.createElement('button');
+    restartButton.type = 'button';
+    restartButton.className = 'btn small';
+    restartButton.style.marginTop = '';
+    restartButton.textContent = '重来';
+    if(!restartId) restartButton.addEventListener('click', restart);
+    bar.append(restartButton);
+    panel.firstElementChild.after(bar);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'game-pause';
+    overlay.hidden = true;
+    overlay.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-label="游戏已暂停">'
+        + '<h3>游戏已暂停</h3><div class="pause-actions">'
+        + '<button type="button" class="btn primary">继续</button>'
+        + '<button type="button" class="btn">重来</button>'
+        + '<button type="button" class="btn">返回房间</button></div></div>';
+    panel.append(overlay);
+    const [continueButton, retryButton, quitButton] = overlay.querySelectorAll('button');
+    let animations = [];
+
+    function setPaused(paused){
+        if(clock.paused === paused) return;
+        if(paused){
+            clock.pause();
+            if(id === 'jump' && JP.charging){
+                JP.charging = false;
+                JP.charge = 0;
+                jpDraw();
+            }
+            animations = panel.getAnimations({subtree:true}).filter(animation=>animation.playState === 'running');
+            animations.forEach(animation=>animation.pause());
+        } else {
+            clock.resume();
+            animations.forEach(animation=>animation.play());
+            animations = [];
+        }
+        for(const child of panel.children){
+            if(child !== overlay) child.inert = paused;
+        }
+        overlay.hidden = !paused;
+        if(panel.classList.contains('open')) (paused ? continueButton : pauseButton).focus();
+    }
+    pauseButton.addEventListener('click', ()=>setPaused(true));
+    continueButton.addEventListener('click', ()=>setPaused(false));
+    retryButton.addEventListener('click', ()=>{
+        setPaused(false);
+        restart();
+    });
+    quitButton.addEventListener('click', ()=>{
+        quit();
+        setPaused(false);
+    });
+    document.addEventListener('keydown', event=>{
+        if(event.key === 'Escape' && !event.repeat && panel.classList.contains('open')
+            && (clock.paused || !panel.querySelector('.mini-result.show, .modal.show'))){
+            event.preventDefault();
+            setPaused(!clock.paused);
+        }
+    });
+}
+installGameControls('game', startGame, closeGame, 'gRefresh');
+installGameControls('memory', startMemory, closeMemory);
+installGameControls('puzzle', ()=>startPuzzle(true), closePuzzle, 'pzRestart');
+installGameControls('whack', startWhack, closeWhack);
+installGameControls('catch', startCatch, closeCatch);
+installGameControls('gameLink', lnkReset, closeLink, 'lnkRestart');
+installGameControls('jump', jpStartGame, closeJump);
+installGameControls('ttt', tttStartRps, tttClose, 'tttRestart');
+
 document.addEventListener('pointerdown', resetIdle, true);
 applyMainChar();
-initChar();
 updateStatus();
 applyDayNight();
 applyWeather();
