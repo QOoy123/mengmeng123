@@ -783,6 +783,44 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 }
 .game-pause[hidden] { display:none; }
 .pause-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+
+#runner {
+    --run-accent:#a63c69; --run-soft:#fff1f7; --run-border:#edabc9;
+    background:linear-gradient(180deg, #fff 0%, var(--run-soft) 100%);
+    color:var(--run-accent);
+    overflow:auto;
+    padding-bottom:max(16px, env(safe-area-inset-bottom));
+}
+#runner .mini-head, #runner .round-controls, .runner-stage, .runner-input { max-width:720px; }
+#runner .mini-title, #runner .mini-stat, #runner .mini-stat b, #runner h3 { color:var(--run-accent); }
+#runner .btn { color:var(--run-accent); border-color:var(--run-border); }
+#runner .btn.primary, #runner .runner-input button:active {
+    background:var(--run-accent); border-color:var(--run-accent); color:white;
+}
+.runner-stage { width:100%; flex:none; }
+#runCanvas {
+    display:block; width:100%; height:auto;
+    border:2px solid var(--run-border); border-radius:20px;
+    box-shadow:0 12px 32px color-mix(in srgb, var(--run-accent) 14%, transparent);
+    touch-action:manipulation;
+}
+.runner-input {
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    width:100%; flex:none; margin-top:14px;
+}
+.runner-input button { min-height:48px; touch-action:none; user-select:none; }
+#runner .modal-card { max-width:min(380px, calc(100vw - 36px)); }
+.runner-keys { width:100%; border-collapse:collapse; font-size:12px; color:#543849; }
+.runner-keys th, .runner-keys td { padding:6px 3px; border-bottom:1px solid var(--run-border); }
+.runner-keys thead { color:var(--run-accent); background:var(--run-soft); }
+.runner-keys kbd, .runner-shortcuts kbd {
+    display:inline-block; min-width:1em; padding:1px 4px; border:1px solid var(--run-border);
+    border-radius:4px; background:white; font:inherit; white-space:nowrap;
+}
+.runner-shortcuts { color:var(--run-accent); margin:8px 0 0; font-size:12px; text-align:center; }
+@media (max-height:460px) and (orientation:landscape) {
+    .runner-stage, #runner .runner-input { max-width:min(720px, 132vh); }
+}
 .mini-head { width:100%; max-width:430px; display:flex; align-items:center; gap:8px; margin-bottom:4px; }
 .mini-head .mini-title { font-size:15px; font-weight:bold; color:#f48fb1; }
 .mini-head .btn.small { padding:4px 10px; font-size:12px; }
@@ -1648,6 +1686,7 @@ body.theme-zhuzhu .balloons { display:block; }
             <button class="btn menu-cell" id="mGame">消消乐</button>
             <button class="btn menu-cell" id="mLink">连连看</button>
             <button class="btn menu-cell" id="mJump">跳一跳</button>
+            <button class="btn menu-cell" id="mRunner">懵懵跑酷</button>
             <button class="btn menu-cell" id="mMemory">翻牌配对</button>
             <button class="btn menu-cell" id="mPuzzle">封面拼图</button>
             <button class="btn menu-cell" id="mWhack">敲懵懵</button>
@@ -1891,6 +1930,49 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
+<div class="mini" id="runner">
+    <div class="mini-head">
+        <button type="button" class="btn small" id="runQuit">返回</button>
+        <div class="mini-title">懵懵跑酷</div>
+        <div class="mini-stat">得分 <b id="runScore">0</b></div>
+        <div class="mini-stat">最佳 <b id="runBest">0</b></div>
+    </div>
+    <div class="runner-stage">
+        <canvas id="runCanvas" tabindex="-1" width="720" height="300" aria-label="懵懵跑酷赛道"></canvas>
+    </div>
+    <div class="runner-input" aria-label="跑酷操作">
+        <button type="button" class="btn primary" id="runJump">跳跃</button>
+        <button type="button" class="btn" id="runDuck">按住躺倒</button>
+    </div>
+    <p class="runner-shortcuts">键盘 <kbd>空格</kbd> / <kbd>↑</kbd> 跳跃 · 按住 <kbd>↓</kbd> 躺倒 · <kbd>Esc</kbd> 暂停 / 继续</p>
+    <div class="mini-result" id="runRules" role="dialog" aria-modal="true" aria-labelledby="runRulesTitle">
+        <div class="modal-card">
+            <h3 id="runRulesTitle">懵懵跑酷</h3>
+            <p>跳过礼盒和花盆，躺倒避开灯笼。跑得越远，速度越快。</p>
+            <p><strong>计分</strong>：每跑 15 个距离单位得 1 分，不足 15 不计；每颗星星加 25 分。避开障碍不额外加分，撞到障碍就结算。</p>
+            <table class="runner-keys" aria-label="跑酷操作键位">
+                <thead><tr><th scope="col">动作</th><th scope="col">电脑</th><th scope="col">手机</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">跳跃</th><td><kbd>空格</kbd> 或 <kbd>↑</kbd></td><td>点赛道或「跳跃」</td></tr>
+                    <tr><th scope="row">躺倒</th><td>按住 <kbd>↓</kbd></td><td>按住「躺倒」</td></tr>
+                    <tr><th scope="row">起身</th><td>松开 <kbd>↓</kbd></td><td>松开「躺倒」</td></tr>
+                    <tr><th scope="row">暂停 / 继续</th><td><kbd>Esc</kbd></td><td>点「暂停」或「继续」</td></tr>
+                </tbody>
+            </table>
+            <button type="button" class="btn primary" id="runStart">开始跑酷</button>
+            <button type="button" class="btn" id="runRulesBack">返回房间</button>
+        </div>
+    </div>
+    <div class="mini-result" id="runResult" role="dialog" aria-modal="true" aria-labelledby="runResultTitle">
+        <div class="modal-card">
+            <h3 id="runResultTitle">这趟跑完啦</h3>
+            <p id="runSummary"></p>
+            <button type="button" class="btn primary" id="runAgain">再跑一次</button>
+            <button type="button" class="btn" id="runBack">返回房间</button>
+        </div>
+    </div>
+</div>
+
 <div class="mini" id="ttt">
     <div class="mini-head">
         <button class="btn small" id="tttQuit">返回</button>
@@ -2021,7 +2103,7 @@ function createGameClock(){
     };
 }
 const gameClocks = Object.fromEntries(
-    ['game','memory','puzzle','whack','catch','gameLink','jump','ttt']
+    ['game','memory','puzzle','whack','catch','gameLink','jump','runner','ttt']
         .map(id=>[id, createGameClock()])
 );
 function wait(ms){ return new Promise(resolve=>gameClocks.game.after(resolve, ms)); }
@@ -2567,6 +2649,7 @@ function idleOverlayOpen(){
         || memoryEl.classList.contains('open')
         || linkEl.classList.contains('open')
         || jumpEl.classList.contains('open')
+        || runnerEl.classList.contains('open')
         || puzzleEl.classList.contains('open')
         || friendEl.classList.contains('open')
         || whackEl.classList.contains('open')
@@ -4716,6 +4799,323 @@ document.getElementById('jpBack').addEventListener('click', closeJump);
 document.getElementById('jpStart').addEventListener('click', jpStartGame);
 document.getElementById('jpAgain').addEventListener('click', jpStartGame);
 
+const runnerEl = document.getElementById('runner');
+const runCanvas = document.getElementById('runCanvas');
+const runCtx = runCanvas.getContext('2d');
+const runRules = document.getElementById('runRules');
+const runResult = document.getElementById('runResult');
+const runScore = document.getElementById('runScore');
+const runBest = document.getElementById('runBest');
+const runPortrait = new Image();
+const runSleepPortrait = new Image();
+const runDuckButton = document.getElementById('runDuck');
+const RUN_GROUND = 236;
+const RUN_X = 104;
+const RUN_W = 720;
+const RUN_SLEEP_HEIGHT = 40;
+const RUN_BOB_PERIOD = .9; // Seconds per full rise and fall.
+const RUN_PALETTES = {
+    meng:    {accent:'#a63c69', sky:'#fff0f7', hill:'#f9cce2', ground:'#f1a5ca', light:'#ffe2ee', item:'#c94d84', star:'#ed9e38'},
+    lulu:    {accent:'#a74636', sky:'#fff1e9', hill:'#fbd5bc', ground:'#efad91', light:'#ffe5d2', item:'#c45645', star:'#e99b32'},
+    zhuzhu:  {accent:'#236e59', sky:'#eafaf2', hill:'#c5e9d8', ground:'#8bccb2', light:'#dcf5e8', item:'#388f73', star:'#d49437'},
+    baimeng: {accent:'#a04889', sky:'#fff0fa', hill:'#edceed', ground:'#e4a9d6', light:'#fae0f5', item:'#b65a9f', star:'#d9923d'}
+};
+const RUN = {
+    playing:false, distance:0, stars:0, score:0, best:0, speed:230, next:0, bobTime:0,
+    y:RUN_GROUND, velocity:0, duckKey:false, duckPointer:null,
+    objects:[], frame:0, last:null, theme:'meng'
+};
+
+function runnerReset(){
+    RUN.distance = RUN.stars = RUN.score = RUN.velocity = RUN.bobTime = 0;
+    RUN.speed = 230;
+    RUN.y = RUN_GROUND;
+    RUN.duckKey = false;
+    RUN.duckPointer = null;
+    RUN.objects = [{type:'gift', x:RUN_W - 65, y:RUN_GROUND - 36, w:42, h:36}];
+    RUN.next = 280;
+    RUN.last = null;
+    runScore.textContent = '0';
+    runBest.textContent = RUN.best;
+}
+
+function openRunner(){
+    hideMenu(); hideChat(); hideFortune();
+    const character = MAIN_CHARS[mainIdx];
+    RUN.theme = character.theme;
+    RUN.best = 0;
+    try { RUN.best = Math.max(0, parseInt(localStorage.getItem('mm-run-best-' + RUN.theme), 10) || 0); } catch(e){}
+    const palette = RUN_PALETTES[RUN.theme];
+    runnerEl.style.setProperty('--run-accent', palette.accent);
+    runnerEl.style.setProperty('--run-soft', palette.sky);
+    runnerEl.style.setProperty('--run-border', palette.ground);
+    runPortrait.src = character.img;
+    if(character.poses?.sleep) runSleepPortrait.src = character.poses.sleep;
+    else runSleepPortrait.removeAttribute('src');
+    runnerReset();
+    runnerEl.classList.add('open');
+    runResult.classList.remove('show');
+    runnerDialog(runRules);
+    drawRunner();
+    document.getElementById('runStart').focus();
+    resetIdle();
+}
+
+function stopRunner(){
+    cancelAnimationFrame(RUN.frame);
+    RUN.frame = 0;
+    RUN.playing = false;
+    RUN.duckKey = false;
+    RUN.duckPointer = null;
+}
+
+function runnerDialog(dialog){
+    runRules.classList.toggle('show', dialog === runRules);
+    runResult.classList.toggle('show', dialog === runResult);
+    for(const child of runnerEl.children){
+        child.inert = Boolean(dialog && child !== dialog);
+    }
+}
+
+function closeRunner(){
+    if(RUN.playing) saveRunnerBest();
+    stopRunner();
+    runnerEl.classList.remove('open');
+    runnerDialog(null);
+    resetIdle();
+}
+
+function startRunner(){
+    if(RUN.playing) saveRunnerBest();
+    stopRunner();
+    runnerReset();
+    runnerDialog(null);
+    runCanvas.focus();
+    RUN.playing = true;
+    drawRunner();
+    RUN.frame = requestAnimationFrame(runnerLoop);
+}
+
+function saveRunnerBest(){
+    RUN.best = Math.max(RUN.best, RUN.score);
+    runBest.textContent = RUN.best;
+    try { localStorage.setItem('mm-run-best-' + RUN.theme, String(RUN.best)); } catch(e){}
+}
+
+function finishRunner(){
+    stopRunner();
+    saveRunnerBest();
+    document.getElementById('runSummary').textContent = '得分 ' + RUN.score + ' · 收集 ' + RUN.stars + ' 颗星星';
+    runnerDialog(runResult);
+    document.getElementById('runAgain').focus();
+}
+
+function runnerDuck(){
+    return RUN.y === RUN_GROUND && (RUN.duckKey || RUN.duckPointer !== null);
+}
+
+function runnerJump(){
+    if(RUN.playing && !gameClocks.runner.paused && RUN.y === RUN_GROUND && !runnerDuck()){
+        RUN.velocity = -465;
+    }
+}
+
+function spawnRunnerObstacle(){
+    const x = RUN_W + 12;
+    const type = RUN.distance > 560 ? rand(['gift','pot','lantern']) : rand(['gift','pot']);
+    if(type === 'lantern'){
+        RUN.objects.push({type, x, y:RUN_GROUND - 81, w:44, h:38});
+    } else {
+        const h = type === 'pot' ? 43 : 36;
+        RUN.objects.push({type, x, y:RUN_GROUND - h, w:43, h});
+        if(Math.random() < .68){
+            RUN.objects.push({type:'star', x:x + 13, y:RUN_GROUND - 92, w:20, h:20});
+        }
+    }
+    RUN.next = RUN.distance + RUN.speed * (1.22 + Math.random() * .47);
+}
+
+function stepRunner(dt){
+    RUN.bobTime = (RUN.bobTime + dt) % RUN_BOB_PERIOD;
+    RUN.speed = Math.min(465, 230 + RUN.distance / 38);
+    const travel = RUN.speed * dt;
+    RUN.distance += travel;
+    RUN.y += RUN.velocity * dt;
+    RUN.velocity += 1200 * dt;
+    if(RUN.y >= RUN_GROUND && RUN.velocity >= 0){
+        RUN.y = RUN_GROUND;
+        RUN.velocity = 0;
+    }
+    if(RUN.distance >= RUN.next) spawnRunnerObstacle();
+
+    const height = runnerDuck() ? RUN_SLEEP_HEIGHT : 64;
+    let collision = false;
+    RUN.objects = RUN.objects.filter(object=>{
+        object.x -= travel;
+        const overlaps = object.x + 4 < RUN_X + 42 && object.x + object.w - 4 > RUN_X + 12
+            && object.y + 4 < RUN.y - 4 && object.y + object.h - 4 > RUN.y - height + 6;
+        if(overlaps){
+            if(object.type === 'star'){
+                RUN.stars++;
+                return false;
+            }
+            collision = true;
+        }
+        return object.x + object.w > 0;
+    });
+    const score = Math.floor(RUN.distance / 15) + RUN.stars * 25;
+    if(RUN.score !== score){
+        RUN.score = score;
+        runScore.textContent = score;
+        runBest.textContent = Math.max(RUN.best, score);
+    }
+    if(collision) finishRunner();
+}
+
+function runnerLoop(now){
+    if(!RUN.playing) return;
+    const dt = RUN.last === null ? 0 : Math.min(.035, (now - RUN.last) / 1000);
+    RUN.last = now;
+    if(!gameClocks.runner.paused){
+        stepRunner(dt);
+        drawRunner();
+    }
+    if(RUN.playing) RUN.frame = requestAnimationFrame(runnerLoop);
+}
+
+function runnerShape(color, x, y, w, h, radius){
+    runCtx.fillStyle = color;
+    jpRoundRect(runCtx, x, y, w, h, radius);
+    runCtx.fill();
+}
+
+function drawRunnerObject(object, p){
+    const {type, x, y, w, h} = object;
+    if(type === 'star'){
+        runCtx.fillStyle = p.star;
+        runCtx.beginPath();
+        for(let i = 0; i < 10; i++){
+            const angle = (i / 5 - .5) * Math.PI;
+            const radius = i % 2 ? 5 : 10;
+            runCtx.lineTo(x + w / 2 + Math.cos(angle) * radius, y + h / 2 + Math.sin(angle) * radius);
+        }
+        runCtx.closePath();
+        runCtx.fill();
+    } else if(type === 'gift'){
+        runnerShape(p.item, x + 3, y + 8, w - 6, h - 8, 5);
+        runnerShape(p.accent, x, y + 6, w, 8, 4);
+        runnerShape(p.light, x + w / 2 - 3, y + 6, 6, h - 6, 2);
+        runnerShape(p.item, x + 10, y, w - 20, 7, 4);
+    } else if(type === 'pot'){
+        runnerShape(p.item, x + 5, y + 18, w - 10, h - 18, 6);
+        runnerShape(p.accent, x + 3, y + 15, w - 6, 9, 4);
+        runnerShape(p.ground, x + 9, y + 4, 13, 15, 6);
+        runnerShape(p.item, x + 20, y, 14, 18, 7);
+    } else {
+        runnerShape(p.item, x + 2, y + 4, w - 4, h - 10, 15);
+        runnerShape(p.light, x + 11, y + 7, w - 22, h - 16, 10);
+        runnerShape(p.accent, x + 14, y, w - 28, 5, 2);
+        runnerShape(p.accent, x + 19, y + h - 7, 6, 7, 2);
+    }
+}
+
+function drawRunner(){
+    const p = RUN_PALETTES[RUN.theme];
+    const sky = runCtx.createLinearGradient(0, 0, 0, RUN_GROUND);
+    sky.addColorStop(0, '#ffffff');
+    sky.addColorStop(1, p.sky);
+    runCtx.fillStyle = sky;
+    runCtx.fillRect(0, 0, RUN_W, RUN_GROUND);
+    for(let i = 0; i < 5; i++){
+        const x = i * 185 - (RUN.distance * .14 % 185) - 24;
+        runnerShape(p.light, x, 42 + i % 3 * 17, 70, 13, 6);
+        runnerShape(p.hill, x - 50, 167 + i % 3 * 12, 232, 105, 50);
+    }
+    runnerShape(p.light, 0, RUN_GROUND, RUN_W, 64, 0);
+    runnerShape(p.ground, 0, RUN_GROUND, RUN_W, 4, 0);
+    for(let i = 0; i < 12; i++){
+        runnerShape(p.ground, i * 68 - RUN.distance % 68, 266 + i % 2 * 11, 28, 3, 1);
+    }
+    RUN.objects.forEach(object=>drawRunnerObject(object, p));
+
+    const ducking = runnerDuck();
+    runnerShape(p.ground, RUN_X + 7, RUN_GROUND - 2, 50, 6, 3);
+    const center = RUN_X + 29;
+    if(ducking){
+        drawRunnerSleep(center);
+    } else if(runPortrait.complete && runPortrait.naturalWidth){
+        const scale = Math.min(64 / runPortrait.naturalWidth, 66 / runPortrait.naturalHeight);
+        const width = runPortrait.naturalWidth * scale;
+        const height = runPortrait.naturalHeight * scale;
+        const groundBlend = Math.max(0, 1 - (RUN_GROUND - RUN.y) / 12);
+        const bob = RUN.playing ? (1 - Math.cos(RUN.bobTime / RUN_BOB_PERIOD * 2 * Math.PI)) * groundBlend : 0;
+        runCtx.drawImage(runPortrait, center - width / 2, RUN.y - height - bob, width, height);
+    } else {
+        runnerShape(p.item, RUN_X + 7, RUN.y - 66, 48, 66, 18);
+    }
+}
+
+function drawRunnerSleep(center){
+    if(runSleepPortrait.complete && runSleepPortrait.naturalWidth){
+        const scale = Math.min(60 / runSleepPortrait.naturalWidth, RUN_SLEEP_HEIGHT / runSleepPortrait.naturalHeight);
+        const width = runSleepPortrait.naturalWidth * scale;
+        const height = runSleepPortrait.naturalHeight * scale;
+        runCtx.drawImage(runSleepPortrait, center - width / 2, RUN_GROUND - height, width, height);
+    } else if(runPortrait.complete && runPortrait.naturalWidth){
+        // A character without a dedicated sleep portrait uses the standing art turned onto its side.
+        const scale = Math.min(RUN_SLEEP_HEIGHT / runPortrait.naturalWidth, 60 / runPortrait.naturalHeight);
+        const width = runPortrait.naturalWidth * scale;
+        const height = runPortrait.naturalHeight * scale;
+        runCtx.save();
+        runCtx.translate(center, RUN_GROUND - width / 2);
+        runCtx.rotate(-Math.PI / 2);
+        runCtx.drawImage(runPortrait, -width / 2, -height / 2, width, height);
+        runCtx.restore();
+    }
+}
+
+runPortrait.addEventListener('load', ()=>{
+    if(runnerEl.classList.contains('open') && !RUN.playing) drawRunner();
+});
+document.getElementById('mRunner').addEventListener('click', openRunner);
+document.getElementById('runStart').addEventListener('click', startRunner);
+document.getElementById('runAgain').addEventListener('click', startRunner);
+for(const id of ['runQuit','runBack','runRulesBack']){
+    document.getElementById(id).addEventListener('click', closeRunner);
+}
+document.getElementById('runJump').addEventListener('click', runnerJump);
+runCanvas.addEventListener('pointerdown', event=>{
+    if(event.button === 0) runnerJump();
+});
+runDuckButton.addEventListener('pointerdown', event=>{
+    if(!RUN.playing || gameClocks.runner.paused || event.button !== 0 || RUN.duckPointer !== null) return;
+    runDuckButton.setPointerCapture(event.pointerId);
+    RUN.duckPointer = event.pointerId;
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+    runDuckButton.addEventListener(type, event=>{
+        if(RUN.duckPointer === event.pointerId) RUN.duckPointer = null;
+    });
+}
+window.addEventListener('keydown', event=>{
+    if(!RUN.playing || gameClocks.runner.paused) return;
+    if(event.code === 'ArrowDown'){
+        event.preventDefault();
+        RUN.duckKey = true;
+    } else if(event.code === 'Space' || event.code === 'ArrowUp'){
+        if(event.code === 'Space' && event.target.closest('button')) return;
+        event.preventDefault();
+        if(!event.repeat) runnerJump();
+    }
+});
+window.addEventListener('keyup', event=>{
+    if(event.code === 'ArrowDown') RUN.duckKey = false;
+});
+window.addEventListener('blur', ()=>{
+    RUN.duckKey = false;
+    RUN.duckPointer = null;
+});
+
 document.getElementById('mChat').addEventListener('click', ()=>{ hideMenu(); hideFortune(); openChat(); resetIdle(); });
 document.getElementById('mFortune').addEventListener('click', ()=>{ hideMenu(); hideChat(); showFortune(); resetIdle(); });
 document.getElementById('fClose').addEventListener('click', hideFortune);
@@ -4783,7 +5183,10 @@ function installGameControls(id, restart, quit, restartId){
             if(child !== overlay) child.inert = paused;
         }
         overlay.hidden = !paused;
-        if(panel.classList.contains('open')) (paused ? continueButton : pauseButton).focus();
+        if(panel.classList.contains('open')){
+            const focusTarget = paused ? continueButton : id === 'runner' ? runCanvas : pauseButton;
+            focusTarget.focus();
+        }
     }
     pauseButton.addEventListener('click', ()=>setPaused(true));
     continueButton.addEventListener('click', ()=>setPaused(false));
@@ -4810,6 +5213,7 @@ installGameControls('whack', startWhack, closeWhack);
 installGameControls('catch', startCatch, closeCatch);
 installGameControls('gameLink', lnkReset, closeLink, 'lnkRestart');
 installGameControls('jump', jpStartGame, closeJump);
+installGameControls('runner', startRunner, closeRunner);
 installGameControls('ttt', tttStartRps, tttClose, 'tttRestart');
 
 document.addEventListener('pointerdown', resetIdle, true);
