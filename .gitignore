@@ -1,0 +1,14 @@
+# 预览与打包产物（体积大，非源码）
+.trae-html-share-packages/
+手机预览/
+tech-report/
+.screenshots/
+
+# 编辑器配置
+.vscode/
+.marscode/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

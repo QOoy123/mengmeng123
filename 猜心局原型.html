@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>懵懵猜心局 · 原型</title>
+<style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        background: linear-gradient(160deg, #ffe9f3, #ffdcea 55%, #ffd2e6);
+        color: #7a4a5f; padding: 16px;
+    }
+    .stage { width: 100%; max-width: 430px; }
+
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+    .head h1 { font-size: 16px; margin: 0; color: #d4588d; letter-spacing: 1px; }
+    .head .mode { font-size: 11px; color: #c48aa8; }
+
+    .table {
+        margin-top: 10px; background: #fff; border: 2px solid #f48fb1; border-radius: 22px;
+        padding: 14px 14px 16px; box-shadow: 0 16px 36px rgba(244,143,177,.26);
+        display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .side { display: flex; align-items: center; gap: 10px; }
+    .side .ava {
+        width: 52px; height: 52px; flex: none; border-radius: 50%;
+        background: #fff4f9; border: 2px solid #f7cfe0; display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+    }
+    .side .ava img { width: 44px; height: 44px; object-fit: contain; }
+    .side .info { flex: 1; min-width: 0; }
+    .side .nm { font-size: 13px; color: #b96a90; display: flex; align-items: center; gap: 6px; }
+    .side .nm small { font-size: 10px; color: #c99ab2; }
+    .dots { display: flex; gap: 4px; margin-top: 4px; }
+    .dot { width: 22px; height: 7px; border-radius: 4px; background: #fbe4ee; }
+    .dot.on { background: #f48fb1; }
+
+    .arena {
+        position: relative; min-height: 138px; border-radius: 18px;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(255,255,255,.85), transparent 60%),
+            repeating-linear-gradient(135deg, #fff6fa 0 10px, #fffafc 10px 20px);
+        border: 1.5px dashed #f7cfe0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        padding: 10px;
+    }
+    .bubble {
+        max-width: 88%; background: #fff; border: 1.5px solid #f7cfe0; border-radius: 12px;
+        padding: 5px 10px; font-size: 11.5px; color: #c26e93; line-height: 1.5;
+        opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s;
+    }
+    .bubble.show { opacity: 1; transform: none; }
+
+    .reveal { display: flex; align-items: center; gap: 22px; }
+    .slot { width: 62px; height: 86px; border-radius: 12px; }
+    .card {
+        width: 62px; height: 86px; border-radius: 12px; background: #fff;
+        border: 2px solid #f48fb1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-weight: 700; color: #e3548f; box-shadow: 0 4px 10px rgba(244,143,177,.18);
+        transition: transform .18s, box-shadow .18s;
+    }
+    .card .num { font-size: 30px; line-height: 1; }
+    .card .tag { font-size: 9.5px; color: #c99ab2; margin-top: 4px; }
+    .card.back { background: linear-gradient(135deg, #ffd6e7, #f9b7d4); border-color: #f7a8ca; color: #fff; }
+    .card.back .num { font-size: 22px; letter-spacing: 2px; }
+    .card.fly { transform: translateY(-6px) scale(1.04); box-shadow: 0 12px 22px rgba(244,143,177,.3); }
+    .card.empty { border-style: dashed; border-color: #f7cfe0; background: #fff8fb; box-shadow: none; }
+    .vs { font-size: 12px; color: #d9a4bf; letter-spacing: 2px; }
+
+    .msg { text-align: center; font-size: 12.5px; color: #b96a90; min-height: 18px; }
+
+    .handline { display: flex; justify-content: center; gap: 7px; min-height: 72px; align-items: flex-end; }
+    .handline .card { cursor: pointer; }
+    .handline .card:hover { transform: translateY(-4px); }
+    .handline .card.sel { transform: translateY(-10px); border-color: #e3548f; box-shadow: 0 10px 18px rgba(227,84,143,.3); }
+    .handline .card.used { opacity: .25; filter: grayscale(1); pointer-events: none; }
+
+    .actions { display: flex; gap: 8px; }
+    .btn {
+        flex: 1; border: 1.5px solid #f7cfe0; background: #fff; color: #b96a90;
+        border-radius: 12px; padding: 9px 8px; font-family: inherit; font-size: 12.5px; cursor: pointer;
+        transition: background .15s, border-color .15s, transform .12s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .btn.main { border: none; color: #fff; font-weight: 600; background: linear-gradient(135deg, #f7a8ca, #f48fb1 55%, #ef7fac); box-shadow: 0 6px 14px rgba(244,143,177,.35); }
+    .btn.bet.on { background: #fde8f1; border-color: #f48fb1; color: #d4588d; font-weight: 600; }
+    .btn.ghost { flex: none; padding: 9px 14px; }
+
+    .rules {
+        margin-top: 10px; background: #ffffffcc; border: 1px solid #f9d6e5; border-radius: 14px;
+        padding: 12px 15px; font-size: 11.5px; line-height: 1.9; color: #8a5a70;
+    }
+    .rules b { color: #d4588d; }
+    .rules.hide { display: none; }
+
+    .picks { display: flex; gap: 6px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
+    .picks button {
+        border: 1.5px solid #f7cfe0; background: #fff; color: #b96a90; border-radius: 999px;
+        padding: 5px 12px; font-size: 11.5px; font-family: inherit; cursor: pointer;
+    }
+    .picks button.on { background: #f48fb1; border-color: #f48fb1; color: #fff; }
+
+    .over {
+        position: absolute; inset: 0; border-radius: 22px; background: rgba(255,255,255,.92);
+        display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        z-index: 5; backdrop-filter: blur(2px);
+    }
+    .over.show { display: flex; }
+    .over img { width: 86px; height: 86px; object-fit: contain; }
+    .over .big { font-size: 18px; color: #d4588d; font-weight: 700; letter-spacing: 1px; }
+    .over .sm { font-size: 12px; color: #b96a90; }
+</style>
+</head>
+<body>
+<div class="stage">
+    <div class="head">
+        <h1>懵懵猜心局</h1>
+        <div class="mode" id="modeText">困难 · 百懵</div>
+    </div>
+
+    <div class="table" id="table">
+        <div class="side">
+            <div class="ava"><img id="opAva" src="百懵/open.png" alt="百懵"></div>
+            <div class="info">
+                <div class="nm"><span id="opName">百懵</span><small id="opBets">还有 2 次加注</small></div>
+                <div class="dots" id="opDots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            </div>
+        </div>
+
+        <div class="arena">
+            <div class="bubble" id="bubble">……</div>
+            <div class="reveal">
+                <div class="card empty" id="opCard"></div>
+                <div class="vs">VS</div>
+                <div class="card empty" id="myCard"></div>
+            </div>
+            <div class="msg" id="msg">选一张牌，猜猜对方会出什么</div>
+        </div>
+
+        <div class="side">
+            <div class="ava" style="font-size:13px;color:#d4588d;font-weight:700">你</div>
+            <div class="info">
+                <div class="nm"><span>你</span><small id="myBets">还有 2 次加注</small></div>
+                <div class="dots" id="myDots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+            </div>
+        </div>
+
+        <div class="handline" id="hand"></div>
+
+        <div class="actions">
+            <button class="btn bet" id="betBtn">加注</button>
+            <button class="btn main" id="playBtn" disabled>出牌</button>
+        </div>
+
+        <div class="over" id="over">
+            <img id="overImg" src="百懵/open.png" alt="">
+            <div class="big" id="overTitle">赢啦</div>
+            <div class="sm" id="overSub"></div>
+            <button class="btn ghost" id="againBtn" style="margin-top:4px">再来一局</button>
+        </div>
+    </div>
+
+    <div class="picks" id="picks">
+        <button class="on" data-role="0">天懵</button>
+        <button data-role="1">陆陆</button>
+        <button data-role="2">猪猪懵</button>
+        <button data-role="3">百懵</button>
+        <button data-diff="easy">简单</button>
+        <button class="on" data-diff="hard">困难</button>
+        <button data-diff="super">超级难</button>
+    </div>
+
+    <div class="rules" id="rules">
+        <b>玩法</b>：双方各持 1~5 五张牌，每轮同时暗出一张，点数大的得分，先到 <b>3 分</b>获胜；出过的牌会公开，可以记牌。<br>
+        <b>平局</b>：两张牌都作废，不得分。<br>
+        <b>加注</b>：出牌前可以押 1 分，赢了这轮 +2，输了对方 +1；整局最多 2 次。<br>
+        <b>表情</b>：对手出牌前会冒一句话，简单/困难里可能是真的，超级难会故意骗你。
+    </div>
+</div>
+
+<script>
+const CHARS = [
+    { name:'天懵',   img:'天懵/open.png' },
+    { name:'陆陆',   img:'角色素材/17.png' },
+    { name:'猪猪懵', img:'猪猪懵/open.png' },
+    { name:'百懵',   img:'百懵/open.png' }
+];
+
+const S = {
+    role: 0,
+    diff: 'hard',
+    round: 1,
+    my: [],          // 我剩余的牌
+    op: [],          // 对手剩余的手牌
+    myPlayed: [],
+    opPlayed: [],
+    myScore: 0,
+    opScore: 0,
+    myBets: 2,
+    opBets: 2,
+    myPick: null,
+    myBet: false,
+    opCard: null,
+    opBet: false,
+    busy: false,
+    over: false
+};
+
+const $ = id => document.getElementById(id);
+const opName = () => CHARS[S.role].name;
+
+function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+}
+
+function reset(){
+    S.round = 1;
+    S.my = [1,2,3,4,5];
+    S.op = [1,2,3,4,5];
+    S.myPlayed = []; S.opPlayed = [];
+    S.myScore = 0; S.opScore = 0;
+    S.myBets = 2; S.opBets = 2;
+    S.myPick = null; S.myBet = false;
+    S.opCard = null; S.opBet = false;
+    S.busy = false; S.over = false;
+    $('over').classList.remove('show');
+    renderAll();
+    msg('选一张牌，猜猜对方会出什么');
+    newRoundAI();
+}
+
+function renderAll(){
+    $('opAva').src = CHARS[S.role].img;
+    $('opName').textContent = opName();
+    $('modeText').textContent = (S.diff === 'easy' ? '简单' : S.diff === 'super' ? '超级难' : '困难') + ' · ' + opName();
+    $('opBets').textContent = '还有 ' + S.opBets + ' 次加注';
+    $('myBets').textContent = '还有 ' + S.myBets + ' 次加注';
+    renderDots('opDots', S.opScore);
+    renderDots('myDots', S.myScore);
+    renderHand();
+    $('betBtn').classList.toggle('on', S.myBet);
+    $('betBtn').disabled = S.busy || S.myBets <= 0 || S.over;
+    $('betBtn').textContent = S.myBet ? '已加注 ×2' : '加注';
+    $('playBtn').disabled = S.busy || S.myPick === null || S.over;
+    $('opCard').className = 'card empty';
+    $('opCard').textContent = '';
+    $('myCard').className = 'card empty';
+    $('myCard').textContent = '';
+}
+
+function renderDots(id, score){
+    const box = $(id);
+    box.innerHTML = '';
+    for(let i=0;i<3;i++){
+        const d = document.createElement('i');
+        d.className = 'dot' + (i < score ? ' on' : '');
+        box.appendChild(d);
+    }
+}
+
+function renderHand(){
+    const box = $('hand');
+    box.innerHTML = '';
+    [1,2,3,4,5].forEach(n=>{
+        const used = !S.my.includes(n);
+        const el = document.createElement('div');
+        el.className = 'card' + (used ? ' used' : '') + (S.myPick === n ? ' sel' : '');
+        el.innerHTML = '<span class="num">' + n + '</span><span class="tag">' + (used ? '已出' : '点我') + '</span>';
+        if(!used && !S.busy){
+            el.addEventListener('click', ()=>{
+                if(S.busy || S.over) return;
+                S.myPick = n;
+                renderHand();
+                $('playBtn').disabled = false;
+                msg('觉得能赢就加注，再按出牌');
+            });
+        }
+        box.appendChild(el);
+    });
+}
+
+function msg(t){ $('msg').textContent = t; }
+
+function bubble(t){
+    const b = $('bubble');
+    if(!t){ b.classList.remove('show'); return; }
+    b.textContent = t;
+    b.classList.add('show');
+}
+
+/* ---------------- AI ---------------- */
+const TELLS = [
+    ['嗯…让我想想', '有点紧张…', '这把我随便出啦', '你猜呀', '我觉得我能赢'],
+    ['嘿嘿', '来嘛', '要不要加注？', '手气不错', '看我的'],
+    ['……', '哦？', '有意思', '你确定？', '继续']
+];
+
+function remainingPool(){ return S.op.slice().sort((a,b)=>a-b); }
+
+function aiPick(){
+    const pool = remainingPool();
+    const myPool = S.my.slice();
+    if(S.diff === 'easy'){
+        return { card: pool[Math.floor(Math.random()*pool.length)], bet: Math.random() < 0.12 && S.opBets > 0 };
+    }
+    // 计算每张牌的期望：对玩家剩余牌均匀分布
+    let best = null;
+    pool.forEach(c=>{
+        let win = 0, tie = 0;
+        myPool.forEach(m=>{ if(c > m) win++; else if(c === m) tie++; });
+        const total = myPool.length || 1;
+        const ev = (win - (total - win - tie)) / total;   // 赢的概率 - 输的概率
+        const betBonus = win / total > 0.62 && S.opBets > 0 ? 0.45 : 0;
+        const score = ev + betBonus + (S.diff === 'super' ? Math.random()*0.12 : 0);
+        if(!best || score > best.score) best = { card:c, score, bet: betBonus > 0 };
+    });
+    // 偶尔诈唬：藏着大牌不用，出小牌
+    if(S.diff !== 'easy' && Math.random() < (S.diff === 'super' ? 0.16 : 0.08) && best.card > 2 && pool.length > 2){
+        const low = pool.filter(x=>x < best.card);
+        if(low.length) return { card: low[0], bet: false };
+    }
+    return best;
+}
+
+function tellFor(card, bet){
+    const strong = card >= 4;
+    if(S.diff === 'super'){
+        // 超级难：真话假话各一半，还会配合加注演戏
+        if(Math.random() < 0.5) return TELLS[2][Math.floor(Math.random()*5)];
+        return strong ? TELLS[1][Math.floor(Math.random()*5)] : TELLS[0][Math.floor(Math.random()*5)];
+    }
+    if(S.diff === 'easy'){
+        // 简单：表情基本诚实，容易读
+        return strong ? TELLS[1][Math.floor(Math.random()*5)] : TELLS[0][Math.floor(Math.random()*5)];
+    }
+    // 困难：七成诚实
+    const honest = Math.random() < 0.7;
+    const tone = honest ? (strong ? TELLS[1] : TELLS[0]) : (strong ? TELLS[0] : TELLS[1]);
+    return tone[Math.floor(Math.random()*5)];
+}
+
+function newRoundAI(){
+    const pick = aiPick();
+    S.opCard = pick.card;
+    S.opBet = !!pick.bet && S.opBets > 0;
+    bubble(tellFor(S.opCard, S.opBet));
+}
+
+/* ---------------- 出牌与结算 ---------------- */
+function play(){
+    if(S.busy || S.myPick === null || S.over) return;
+    S.busy = true;
+    $('playBtn').disabled = true;
+    $('betBtn').disabled = true;
+
+    if(S.myBet) S.myBets--;
+    if(S.opBet) S.opBets--;
+
+    // 亮牌
+    $('myCard').className = 'card fly';
+    $('myCard').innerHTML = '<span class="num">' + S.myPick + '</span><span class="tag">' + (S.myBet ? '加注' : '你') + '</span>';
+    $('opCard').className = 'card fly';
+    $('opCard').innerHTML = '<span class="num">' + S.opCard + '</span><span class="tag">' + (S.opBet ? '加注' : opName()) + '</span>';
+    bubble('');
+    $('opBets').textContent = '还有 ' + S.opBets + ' 次加注';
+
+    const mine = S.myPick, theirs = S.opCard;
+    S.myPlayed.push(mine);
+    S.opPlayed.push(theirs);
+    S.my = S.my.filter(x=>x !== mine);
+    S.op = S.op.filter(x=>x !== theirs);
+
+    setTimeout(()=>{
+        let text = '';
+        if(mine > theirs){
+            const gain = S.myBet ? 2 : 1;
+            S.myScore = Math.min(3, S.myScore + gain);
+            text = '你赢了这轮！' + (S.myBet ? '加注生效 +2' : ' +1');
+        } else if(mine < theirs){
+            if(S.opBet){
+                S.opScore = Math.min(3, S.opScore + 1);
+                text = opName() + '赢了这轮，你加注反被 +1';
+            } else if(S.myBet){
+                S.opScore = Math.min(3, S.opScore + 1);
+                text = '你输了，加注反送对方 +1';
+            } else {
+                text = opName() + '赢了这轮';
+            }
+        } else {
+            text = '平局，两张牌作废';
+        }
+        msg(text);
+        renderDots('opDots', S.opScore);
+        renderDots('myDots', S.myScore);
+        $('myBets').textContent = '还有 ' + S.myBets + ' 次加注';
+        $('betBtn').classList.remove('on');
+        $('betBtn').textContent = '加注';
+
+        setTimeout(()=>nextRound(), 1100);
+    }, 520);
+}
+
+function nextRound(){
+    if(S.myScore >= 3 || S.opScore >= 3){ return endGame(); }
+    if(S.my.length === 0 || S.op.length === 0){ return endGame(); }
+    S.round++;
+    S.myPick = null;
+    S.myBet = false;
+    S.opCard = null;
+    S.opBet = false;
+    S.busy = false;
+    $('opCard').className = 'card empty';
+    $('opCard').textContent = '';
+    $('myCard').className = 'card empty';
+    $('myCard').textContent = '';
+    renderAll();
+    msg('第 ' + S.round + ' 轮 · 选一张牌');
+    newRoundAI();
+}
+
+function endGame(){
+    S.over = true;
+    S.busy = true;
+    const win = S.myScore > S.opScore;
+    const draw = S.myScore === S.opScore;
+    $('overImg').src = win ? '猪猪懵/happy.png' : CHARS[S.role].img;
+    $('overTitle').textContent = draw ? '平局' : (win ? '赢啦！' : '输啦…');
+    $('overSub').textContent = '比分 ' + S.myScore + ' : ' + S.opScore + ' · ' + (win ? opName() + '认输啦' : draw ? '谁也没占到便宜' : opName() + '略胜一筹');
+    $('over').classList.add('show');
+    renderAll();
+    $('playBtn').disabled = true;
+}
+
+/* ---------------- 事件 ---------------- */
+$('playBtn').addEventListener('click', play);
+
+$('betBtn').addEventListener('click', ()=>{
+    if(S.busy || S.over || S.myBets <= 0) return;
+    if(S.myPick === null){ msg('先选一张牌，再加注'); return; }
+    S.myBet = !S.myBet;
+    $('betBtn').classList.toggle('on', S.myBet);
+    $('betBtn').textContent = S.myBet ? '已加注 ×2' : '加注';
+});
+
+$('againBtn').addEventListener('click', reset);
+
+document.querySelectorAll('#picks button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+        if(b.dataset.role !== undefined){
+            S.role = +b.dataset.role;
+            document.querySelectorAll('#picks [data-role]').forEach(x=>x.classList.toggle('on', x === b));
+        } else {
+            S.diff = b.dataset.diff;
+            document.querySelectorAll('#picks [data-diff]').forEach(x=>x.classList.toggle('on', x === b));
+        }
+        reset();
+    });
+});
+
+reset();
+</script>
+</body>
+</html>
