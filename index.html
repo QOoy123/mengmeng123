@@ -810,7 +810,14 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 }
 .runner-input button { min-height:48px; touch-action:none; user-select:none; }
 #runner .modal-card { max-width:min(380px, calc(100vw - 36px)); }
-.runner-keys { width:100%; border-collapse:collapse; font-size:12px; color:#543849; }
+#runner .mini-result { background:color-mix(in srgb, var(--run-soft) 92%, #fff); }
+#runner .modal-card {
+    border-color:var(--run-border);
+    box-shadow:0 12px 30px color-mix(in srgb, var(--run-accent) 16%, transparent);
+}
+#runner .modal-card h3 { color:var(--run-accent); }
+#runner .modal-card p { color:color-mix(in srgb, var(--run-accent) 50%, #5f5f5f); }
+.runner-keys { width:100%; border-collapse:collapse; font-size:12px; color:color-mix(in srgb, var(--run-accent) 62%, #4d4d4d); }
 .runner-keys th, .runner-keys td { padding:6px 3px; border-bottom:1px solid var(--run-border); }
 .runner-keys thead { color:var(--run-accent); background:var(--run-soft); }
 .runner-keys kbd, .runner-shortcuts kbd {
