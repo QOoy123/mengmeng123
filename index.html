@@ -1113,6 +1113,8 @@ body.theme-so .rug {
 body.theme-so .window { outline-color:#b49bd3; }
 body.theme-so .window-sill { background:#e2d4f2; border-color:#b49bd3; }
 body.theme-so .pic-frame { border-color:#d9b9e7; }
+body.theme-so .pic-frame.small { width:154px; height:82px; padding:5px; }
+body.theme-so .pic-frame.small .pic-inner img { object-fit:contain; object-position:50% 50%; }
 body.theme-so .tv-screen { outline-color:#b49bd3; }
 body.theme-so .couch-body { background:linear-gradient(180deg, #dbc9ef, #bda2d8); border-color:#9273ae; }
 body.theme-so .couch-back { background:linear-gradient(180deg, #ede2f8, #dbc9ef); border-color:#9273ae; }
@@ -2297,11 +2299,11 @@ const COVER_SETS = {
     lulu: ['陆陆专辑/1.jpg','陆陆专辑/2.jpg','陆陆专辑/3.jpg','陆陆专辑/4.jpg'],
     zhuzhu: ['猪猪懵专辑/1.jpg','猪猪懵专辑/2.jpg','猪猪懵专辑/3.jpg','猪猪懵专辑/4.jpg'],
     baimeng: ['百懵专辑/1.jpg','百懵专辑/2.jpg','百懵专辑/3.jpg','百懵专辑/4.jpg','百懵专辑/5.jpg'],
-    so: ['陆陆专辑/1.jpg','陆陆专辑/2.jpg','陆陆专辑/3.jpg','陆陆专辑/4.jpg']
+    so: ['so懵专辑/1.jpg','so懵专辑/2.jpg','so懵专辑/3.jpg','so懵专辑/4.jpg']
 };
 
-const BIG_PIC = { meng:'相片1.png', lulu:'相片陆陆.jpg', zhuzhu:'猪猪懵/wall1.jpg', baimeng:'百懵/wall1.jpg', so:'相片陆陆.jpg' };
-const SMALL_PIC = { meng:'相片2.png', lulu:'相片2.png', zhuzhu:'猪猪懵/wall2.jpg', baimeng:'百懵/wall2.jpg', so:'相片2.png' };
+const BIG_PIC = { meng:'相片1.png', lulu:'相片陆陆.jpg', zhuzhu:'猪猪懵/wall1.jpg', baimeng:'百懵/wall1.jpg', so:'so懵/wall1.png' };
+const SMALL_PIC = { meng:'相片2.png', lulu:'相片2.png', zhuzhu:'猪猪懵/wall2.jpg', baimeng:'百懵/wall2.jpg', so:'so懵/wall2.png' };
 let mainIdx = 0;
 try {
     const v = parseInt(localStorage.getItem('mm-main-char'), 10);
