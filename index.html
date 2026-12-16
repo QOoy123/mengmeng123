@@ -1099,6 +1099,67 @@ body.theme-baimeng .char-bubble::after { border-top-color:#f49ac6; }
 .ttt-rps-btns .btn { padding:7px 16px; }
 #tttRestart { padding:5px 16px; font-size:12px; }
 
+body.theme-so { background:#faf7ff; }
+body.theme-so .wall {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(155,126,190,0.12) 39px 40px),
+        #faf7ff;
+}
+body.theme-so .floor { background:#eee4f8; border-top-color:#b49bd3; }
+body.theme-so .rug {
+    background:linear-gradient(90deg, #e5d8f3, #c3a9dc, #e5d8f3);
+    border-color:#9273ae;
+}
+body.theme-so .window { outline-color:#b49bd3; }
+body.theme-so .window-sill { background:#e2d4f2; border-color:#b49bd3; }
+body.theme-so .pic-frame { border-color:#d9b9e7; }
+body.theme-so .tv-screen { outline-color:#b49bd3; }
+body.theme-so .couch-body { background:linear-gradient(180deg, #dbc9ef, #bda2d8); border-color:#9273ae; }
+body.theme-so .couch-back { background:linear-gradient(180deg, #ede2f8, #dbc9ef); border-color:#9273ae; }
+body.theme-so .couch-arm { background:#dbc9ef; border-color:#9273ae; }
+body.theme-so .couch-pillow { border-color:#b49bd3; }
+body.theme-so .couch-pillow.p1 { background:#fdfaff; }
+body.theme-so .couch-pillow.p2 { background:#d9f3ef; }
+body.theme-so .bed-headboard { background:#ede2f8; border-color:#b49bd3; }
+body.theme-so .bed-frame { border-color:#b49bd3; }
+body.theme-so .bed-mattress { background:#fbf8ff; border-color:#e5d8f2; }
+body.theme-so .bed-pillow { border-color:#e5d8f2; }
+body.theme-so .bed-blanket { background:linear-gradient(180deg, #ede2f8, #dbc9ef); border-color:#b49bd3; }
+body.theme-so .bed-leg { background:#b49bd3; }
+body.theme-so .table-top { background:linear-gradient(180deg, #fbf8ff, #ede2f8); border-color:#b49bd3; }
+body.theme-so .table-leg { background:#b49bd3; }
+body.theme-so .status { border-color:#b49bd3; color:#85649f; }
+body.theme-so .credit { color:#85649f; border-color:rgba(133,100,159,0.45); }
+body.theme-so .char-bubble { border-color:#b49bd3; color:#85649f; }
+body.theme-so .char-bubble::after { border-top-color:#b49bd3; }
+body.theme-so .m-deco.bunting::before { background:#b49bd3; }
+body.theme-so .m-deco.bunting i:nth-child(1){ background:#bda2d8; }
+body.theme-so .m-deco.bunting i:nth-child(2){ background:#f0c6df; }
+body.theme-so .m-deco.bunting i:nth-child(3){ background:#d9f3ef; }
+body.theme-so .m-deco.bunting i:nth-child(4){ background:#fff0b8; }
+body.theme-so .m-deco.bunting i:nth-child(5){ background:#dbc9ef; }
+body.theme-so .m-deco.bunting i:nth-child(6){ background:#f8d8e9; }
+body.theme-so .m-deco.bunting i:nth-child(7){ background:#c8edf0; }
+body.theme-so .m-deco.bunting i:nth-child(8){ background:#fff0b8; }
+body.theme-so .m-deco.bunting i:nth-child(9){ background:#d9f3ef; }
+body.theme-so .m-deco.bunting i:nth-child(10){ background:#bda2d8; }
+body.theme-so .m-deco.bunting i:nth-child(11){ background:#f0c6df; }
+body.theme-so .m-deco.bunting i:nth-child(12){ background:#ede2f8; }
+body.theme-so .m-deco.curtain {
+    background:repeating-linear-gradient(90deg, #dbc9ef 0 7px, #faf7ff 7px 15px);
+    border-color:#b49bd3;
+}
+body.theme-so .m-deco.clock {
+    border-color:#b49bd3;
+    background:radial-gradient(circle at 50% 50%, #85649f 0 2.5px, transparent 3px), #fff;
+}
+body.theme-so .m-deco.clock::before { background:#85649f; }
+body.theme-so .m-deco.clock::after { background:#b49bd3; }
+body.theme-so .m-deco.wallshelf .brd { background:#ede2f8; border-color:#b49bd3; }
+body.theme-so .m-deco.wallshelf .pot { background:linear-gradient(180deg,#f0c9a0,#d9a066); border-color:#a6713f; }
+body.theme-so .m-deco.sparkle.s1 { background:#dbc9ef; }
+body.theme-so .m-deco.sparkle.s3 { background:#d9f3ef; }
+
 body.theme-lulu { background:#fffaf4; }
 body.theme-lulu .wall {
     background:
@@ -1685,6 +1746,10 @@ body.theme-zhuzhu .balloons { display:block; }
             <img id="mSwitch3Img" src="百懵/open.png" alt="百懵">
             <span class="mate-name">百懵</span>
         </button>
+        <button class="mate" id="mSwitch4" data-target="4">
+            <img id="mSwitch4Img" src="so懵/stand.png" alt="so懵">
+            <span class="mate-name">so懵</span>
+        </button>
     </div>
     <div class="menu-tabs" id="menuTabs">
         <button type="button" class="on" data-tab="tabInteract">互动</button>
@@ -1693,6 +1758,7 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
     <div class="menu-panel on" id="tabInteract">
         <button class="btn primary menu-chat" id="mChat">和天懵聊聊天</button>
+        <button class="btn menu-chip" id="mSnack" style="display:none">喂点好吃的</button>
         <div class="menu-row2">
             <button class="btn menu-chip" id="mFriend">找朋友</button>
             <button class="btn menu-chip" id="mFortune">今日运势</button>
@@ -2213,18 +2279,29 @@ const MAIN_CHARS = [
     { img:'百懵/open.png',   name:'百懵',  theme:'baimeng', standScale:1.00, sitScale:.78,
       states:{ open:'百懵/open.png', close:'百懵/close.png' },
       poses:{ sitFrames:['百懵/sit.png','百懵/sit_happy.png'], sleep:'百懵/sleep.png' },
-      keyRe:/yuki|千|折笠千斗/i, keyReply:'达令❤' }
+      keyRe:/yuki|千|折笠千斗/i, keyReply:'达令❤' },
+    { img:'so懵/stand.png', name:'so懵', theme:'so', standScale:1.00, sitScale:.80,
+      states:{ open:'so懵/stand.png', close:'so懵/stand.png', happy:'so懵/chew-2.png' },
+      poses:{ sitFrames:['so懵/sit.png','so懵/drink-2.png','so懵/drink-1.png','so懵/drink-2.png'], sleep:'so懵/sleep.png' },
+      poseFrameMs:1200,
+      snackSets:[
+          ['so懵/sandwich-1.png','so懵/sandwich-2.png','so懵/sandwich-3.png','so懵/chew-1.png'],
+          ['so懵/noodles-1.png','so懵/noodles-2.png','so懵/chew-2.png'],
+          ['so懵/parfait.png','so懵/chew-2.png'],
+          ['so懵/cake.png','so懵/chew-2.png']
+      ] }
 ];
 
 const COVER_SETS = {
     meng: ['专辑封面/1.jpg','专辑封面/2.jpg','专辑封面/3.jpg','专辑封面/4.jpg','专辑封面/5.jpg','专辑封面/6.png','专辑封面/7.png'],
     lulu: ['陆陆专辑/1.jpg','陆陆专辑/2.jpg','陆陆专辑/3.jpg','陆陆专辑/4.jpg'],
     zhuzhu: ['猪猪懵专辑/1.jpg','猪猪懵专辑/2.jpg','猪猪懵专辑/3.jpg','猪猪懵专辑/4.jpg'],
-    baimeng: ['百懵专辑/1.jpg','百懵专辑/2.jpg','百懵专辑/3.jpg','百懵专辑/4.jpg','百懵专辑/5.jpg']
+    baimeng: ['百懵专辑/1.jpg','百懵专辑/2.jpg','百懵专辑/3.jpg','百懵专辑/4.jpg','百懵专辑/5.jpg'],
+    so: ['陆陆专辑/1.jpg','陆陆专辑/2.jpg','陆陆专辑/3.jpg','陆陆专辑/4.jpg']
 };
 
-const BIG_PIC = { meng:'相片1.png', lulu:'相片陆陆.jpg', zhuzhu:'猪猪懵/wall1.jpg', baimeng:'百懵/wall1.jpg' };
-const SMALL_PIC = { meng:'相片2.png', lulu:'相片2.png', zhuzhu:'猪猪懵/wall2.jpg', baimeng:'百懵/wall2.jpg' };
+const BIG_PIC = { meng:'相片1.png', lulu:'相片陆陆.jpg', zhuzhu:'猪猪懵/wall1.jpg', baimeng:'百懵/wall1.jpg', so:'相片陆陆.jpg' };
+const SMALL_PIC = { meng:'相片2.png', lulu:'相片2.png', zhuzhu:'猪猪懵/wall2.jpg', baimeng:'百懵/wall2.jpg', so:'相片2.png' };
 let mainIdx = 0;
 try {
     const v = parseInt(localStorage.getItem('mm-main-char'), 10);
@@ -2248,11 +2325,7 @@ function applyMainChar(){
     document.getElementById('frTip').textContent = '点门可以再换一位朋友来陪' + c.name;
 
     const n = MAIN_CHARS.length;
-    const swBtns = [
-        document.getElementById('mSwitch'),
-        document.getElementById('mSwitch2'),
-        document.getElementById('mSwitch3')
-    ];
+    const swBtns = Array.from(document.querySelectorAll('.mates .mate'));
     swBtns.forEach((btn, k)=>{
         if(!btn) return;
         const idx = (mainIdx + k + 1) % n;
@@ -2268,16 +2341,20 @@ function applyMainChar(){
     cute.textContent = c.name + '好可爱';
     cute.dataset.say = c.name + '好可爱';
     document.getElementById('cInput').placeholder = '和' + c.name + '说点什么…';
+    const snackBtn = document.getElementById('mSnack');
+    snackBtn.style.display = c.snackSets ? '' : 'none';
+    snackBtn.textContent = '喂' + c.name + '吃点心';
     TTT.opp = null;
     TTT.oppRandom = false;
     document.getElementById('mTtt').textContent = '连子棋';
     setTvCovers(COVER_SETS[c.theme] || COVER_SETS.meng);
     document.getElementById('picBig').src = BIG_PIC[c.theme] || BIG_PIC.meng;
     document.getElementById('picSmall').src = SMALL_PIC[c.theme] || SMALL_PIC.meng;
-    document.body.classList.remove('theme-lulu','theme-zhuzhu','theme-baimeng');
+    document.body.classList.remove('theme-lulu','theme-zhuzhu','theme-baimeng','theme-so');
     if(c.theme === 'lulu') document.body.classList.add('theme-lulu');
     else if(c.theme === 'zhuzhu') document.body.classList.add('theme-zhuzhu');
     else if(c.theme === 'baimeng') document.body.classList.add('theme-baimeng');
+    else if(c.theme === 'so') document.body.classList.add('theme-so');
     updateBlink();
     updatePose();
     initChar();
@@ -2295,9 +2372,8 @@ function switchMainChar(evt){
     void charEl.offsetWidth;
     charEl.classList.add('tapped');
 }
-document.getElementById('mSwitch').addEventListener('click', switchMainChar);
-document.getElementById('mSwitch2').addEventListener('click', switchMainChar);
-document.getElementById('mSwitch3').addEventListener('click', switchMainChar);
+document.querySelectorAll('.mates .mate').forEach(btn=>btn.addEventListener('click', switchMainChar));
+document.getElementById('mSnack').addEventListener('click', feedMainChar);
 
 document.querySelectorAll('#menuTabs button').forEach(tab=>{
     tab.addEventListener('click', ()=>{
@@ -2344,6 +2420,7 @@ function setupFaceLayers(c){
         preloadFace(c.poses.sleep);
     }
     if(c && c.microFrames) c.microFrames.forEach(preloadFace);
+    if(c && c.snackSets) c.snackSets.forEach(frames=>frames.forEach(preloadFace));
 }
 function setFace(kind){
     const c = MAIN_CHARS[mainIdx];
@@ -2400,14 +2477,43 @@ function clearMicro(){
     clearTimeout(microTimer); microTimer = null;
     clearTimeout(microBackTimer); microBackTimer = null;
 }
+function playSnackSet(c, frames){
+    clearMicro();
+    const base = document.getElementById('charImg');
+    let fi = 0;
+    const showFrame = ()=>{
+        if(MAIN_CHARS[mainIdx] !== c || charState !== 'stand' || faceHappy){
+            if(MAIN_CHARS[mainIdx] === c) base.src = c.img;
+            scheduleMicro();
+            return;
+        }
+        base.src = frames[fi];
+        const last = fi === frames.length - 1;
+        fi++;
+        microBackTimer = setTimeout(()=>{
+            microBackTimer = null;
+            if(last){
+                if(MAIN_CHARS[mainIdx] === c) base.src = c.img;
+                scheduleMicro();
+            } else showFrame();
+        }, last ? 1050 : 720);
+    };
+    showFrame();
+}
 function scheduleMicro(){
     clearMicro();
     const c = MAIN_CHARS[mainIdx];
-    if(!c || !c.microFrames || !c.microFrames.length) return;
+    const hasMicro = !!(c && c.microFrames && c.microFrames.length);
+    const hasSnacks = !!(c && c.snackSets && c.snackSets.length);
+    if(!hasMicro && !hasSnacks) return;
     microTimer = setTimeout(()=>{
         microTimer = null;
         const base = document.getElementById('charImg');
         if(charState === 'stand' && !faceHappy && !idleOverlayOpen() && !document.hidden){
+            if(hasSnacks && (!hasMicro || Math.random() < .72)){
+                playSnackSet(c, rand(c.snackSets));
+                return;
+            }
             const f = c.microFrames[Math.floor(Math.random()*c.microFrames.length)];
             base.src = f;
             microBackTimer = setTimeout(()=>{
@@ -2418,7 +2524,21 @@ function scheduleMicro(){
         } else {
             scheduleMicro();
         }
-    }, 2800 + Math.random()*2600);
+    }, 3600 + Math.random()*3000);
+}
+function feedMainChar(){
+    const c = MAIN_CHARS[mainIdx];
+    if(!c || !c.snackSets) return;
+    hideMenu();
+    const frames = rand(c.snackSets);
+    if(charState !== 'stand' || charMoving){
+        goFloor();
+        setTimeout(()=>{
+            if(MAIN_CHARS[mainIdx] === c && charState === 'stand' && !charMoving) playSnackSet(c, frames);
+        }, 1900);
+        return;
+    }
+    playSnackSet(c, frames);
 }
 
 new MutationObserver(()=>{
@@ -2470,7 +2590,7 @@ function updatePose(){
                 if(charState !== 'sit') return;
                 fi = (fi + 1) % frames.length;
                 img.src = frames[fi];
-            }, 2200);
+            }, c.poseFrameMs || 2200);
         }
     } else if(charState === 'lie'){
         if(!c.poses.sleep){ img.src = c.img; return; }
@@ -3735,7 +3855,7 @@ function tttBuildOppPicker(){
 }
 function tttUpdateOppPick(){
     document.getElementById('tttOppPick').style.display = 'block';
-    if(!document.getElementById('tttOppBtns').children.length) tttBuildOppPicker();
+    tttBuildOppPicker();
     document.getElementById('tttOppTitle').textContent =
         MAIN_CHARS[mainIdx].name + '的对手：' + tttOpponent().name + (TTT.oppRandom ? '（随机抽到的）' : '');
     document.querySelectorAll('#tttOppBtns button').forEach(b=>{
@@ -4839,7 +4959,8 @@ const RUN_PALETTES = {
     meng:    {accent:'#a63c69', sky:'#fff0f7', hill:'#f9cce2', ground:'#f1a5ca', light:'#ffe2ee', item:'#c94d84', star:'#ed9e38'},
     lulu:    {accent:'#a74636', sky:'#fff1e9', hill:'#fbd5bc', ground:'#efad91', light:'#ffe5d2', item:'#c45645', star:'#e99b32'},
     zhuzhu:  {accent:'#236e59', sky:'#eafaf2', hill:'#c5e9d8', ground:'#8bccb2', light:'#dcf5e8', item:'#388f73', star:'#d49437'},
-    baimeng: {accent:'#a04889', sky:'#fff0fa', hill:'#edceed', ground:'#e4a9d6', light:'#fae0f5', item:'#b65a9f', star:'#d9923d'}
+    baimeng: {accent:'#a04889', sky:'#fff0fa', hill:'#edceed', ground:'#e4a9d6', light:'#fae0f5', item:'#b65a9f', star:'#d9923d'},
+    so:      {accent:'#6f528a', sky:'#f8f3ff', hill:'#ded0ef', ground:'#b9a0d4', light:'#eee4f8', item:'#9878b6', star:'#e9ad38'}
 };
 const RUN = {
     playing:false, distance:0, stars:0, score:0, best:0, speed:230, next:0, bobTime:0,
