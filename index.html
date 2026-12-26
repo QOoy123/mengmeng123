@@ -1620,6 +1620,37 @@ body.theme-zhuzhu .balloons { display:block; }
     .table { left:6%; transform:scale(0.52); }
     .shelf { left:1%; transform:scale(0.6); }
 }
+#miner {
+    --mine-accent:#a63c69; --mine-sky:#fff0f7; --mine-border:#f1a5ca;
+    background:linear-gradient(180deg,#fff,var(--mine-sky));
+    color:var(--mine-accent);
+    overflow:auto;
+}
+#miner .mini-head, #miner .round-controls, .mine-footer { max-width:680px; }
+#miner .mini-title, #miner .mini-stat, #miner .mini-stat b { color:var(--mine-accent); }
+#miner .btn { border-color:var(--mine-border); color:var(--mine-accent); }
+#miner .btn.primary { background:var(--mine-accent); border-color:var(--mine-accent); color:white; }
+#mineCanvas {
+    display:block; box-sizing:border-box; flex:none;
+    width:min(100%,680px,max(220px,calc((100dvh - 174px) * 1.5)));
+    height:auto; border:2px solid var(--mine-border); border-radius:18px;
+    touch-action:manipulation; cursor:pointer;
+}
+.mine-footer { width:100%; text-align:center; flex:none; }
+.mine-footer p { margin:6px 0; font-size:13px; }
+.mine-footer .btn { min-height:44px; min-width:118px; }
+@media (orientation:landscape) and (max-height:510px) {
+    #miner.open {
+        display:grid; grid-template-columns:minmax(0,680px) minmax(108px,145px);
+        grid-template-areas:"head tools" "cave footer";
+        gap:6px 12px; align-content:center; justify-content:center;
+        padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+    }
+    #miner .mini-head { grid-area:head; margin:0; }
+    #miner .round-controls { grid-area:tools; margin:0; }
+    #mineCanvas { grid-area:cave; justify-self:center; width:min(100%,680px,calc((100dvh - 66px) * 1.5)); }
+    .mine-footer { grid-area:footer; align-self:center; }
+}
 </style>
 </head>
 <body>
@@ -1812,6 +1843,7 @@ body.theme-zhuzhu .balloons { display:block; }
             <button class="btn menu-cell" id="mWhack">敲懵懵</button>
             <button class="btn menu-cell" id="mCatch">接接乐</button>
             <button class="btn menu-cell" id="mTtt">连子棋</button>
+            <button class="btn menu-cell" id="mMiner">懵懵挖矿</button>
         </div>
     </div>
     <div class="menu-panel" id="tabWeather">
@@ -2095,6 +2127,20 @@ body.theme-zhuzhu .balloons { display:block; }
     </div>
 </div>
 
+<div class="mini" id="miner">
+    <div class="mini-head">
+        <button type="button" class="btn small" id="mineQuit">返回</button>
+        <div class="mini-title">懵懵挖矿</div>
+        <div class="mini-stat">星石 <b id="mineCount">0 / 12</b></div>
+    </div>
+    <canvas id="mineCanvas" width="720" height="480" tabindex="0" role="button" aria-describedby="mineHint" aria-label="矿洞，点击这里放钩"></canvas>
+    <div class="mine-footer">
+        <p id="mineHint">等钩子瞄准星石，点矿洞或按空格放钩。</p>
+        <button type="button" class="btn primary" id="mineCast">放钩</button>
+        <p id="mineStatus" role="status"></p>
+    </div>
+</div>
+
 <div class="mini" id="ttt">
     <div class="mini-head">
         <button class="btn small" id="tttQuit">返回</button>
@@ -2225,7 +2271,7 @@ function createGameClock(){
     };
 }
 const gameClocks = Object.fromEntries(
-    ['game','memory','puzzle','whack','catch','gameLink','jump','runner','ttt']
+    ['game','memory','puzzle','whack','catch','gameLink','jump','runner','miner','ttt']
         .map(id=>[id, createGameClock()])
 );
 function wait(ms){ return new Promise(resolve=>gameClocks.game.after(resolve, ms)); }
@@ -2826,6 +2872,7 @@ function idleOverlayOpen(){
         || linkEl.classList.contains('open')
         || jumpEl.classList.contains('open')
         || runnerEl.classList.contains('open')
+        || minerEl.classList.contains('open')
         || puzzleEl.classList.contains('open')
         || friendEl.classList.contains('open')
         || whackEl.classList.contains('open')
@@ -5347,6 +5394,229 @@ window.addEventListener('resize', ()=>{
     if(window.innerWidth >= window.innerHeight) runRotate.classList.remove('show');
 });
 
+const minerEl = document.getElementById('miner');
+const mineCanvas = document.getElementById('mineCanvas');
+const mineCtx = mineCanvas.getContext('2d');
+const mineCount = document.getElementById('mineCount');
+const mineStatus = document.getElementById('mineStatus');
+const mineCastButton = document.getElementById('mineCast');
+const mineCharacter = new Image();
+const mineGem = new Image();
+mineGem.src = 'assets/pink-star-stone.png';
+const MINE_WIDTH = 720;
+const MINE_HEIGHT = 480;
+const MINE_ORIGIN = {x:360,y:90};
+const MINE_REST = 28;
+const MINE_STONES = [
+    [210,180,22], [308,190,25], [424,172,21], [530,199,26],
+    [126,302,26], [260,293,30], [391,301,24], [572,312,27],
+    [185,413,23], [317,404,28], [473,415,29], [622,402,24]
+];
+const mine = {
+    palette:RUN_PALETTES.meng, stones:[], phase:'aim', angle:0, swingTime:0,
+    length:MINE_REST, caught:null, collected:0, frame:0, last:null
+};
+
+function resetMine(){
+    mine.stones = MINE_STONES.map(([x,y,r])=>({
+        x:x + Math.random()*20 - 10, y:y + Math.random()*16 - 8, r
+    }));
+    mine.phase = 'aim';
+    mine.angle = mine.swingTime = 0;
+    mine.length = MINE_REST;
+    mine.caught = null;
+    mine.collected = 0;
+    mineCount.textContent = '0 / ' + MINE_STONES.length;
+    mineStatus.textContent = '';
+    mineCastButton.disabled = false;
+    mineCanvas.focus();
+    drawMine();
+}
+
+function openMine(){
+    hideMenu(); hideChat(); hideFortune();
+    const character = MAIN_CHARS[mainIdx];
+    mine.palette = RUN_PALETTES[character.theme];
+    minerEl.style.setProperty('--mine-accent',mine.palette.accent);
+    minerEl.style.setProperty('--mine-sky',mine.palette.sky);
+    minerEl.style.setProperty('--mine-border',mine.palette.ground);
+    mineCharacter.src = character.img;
+    minerEl.classList.add('open');
+    resetMine();
+    mine.last = null;
+    mine.frame = requestAnimationFrame(mineLoop);
+    resetIdle();
+}
+
+function closeMine(){
+    cancelAnimationFrame(mine.frame);
+    minerEl.classList.remove('open');
+    resetIdle();
+}
+
+function castMineHook(){
+    if(!minerEl.classList.contains('open') || gameClocks.miner.paused || mine.phase !== 'aim') return;
+    mine.phase = 'out';
+    mineStatus.textContent = '';
+}
+
+function stepMine(dt){
+    if(mine.phase === 'aim'){
+        mine.swingTime += dt;
+        mine.angle = Math.sin(mine.swingTime*1.65)*1.16;
+        return;
+    }
+    if(mine.phase === 'out'){
+        const dx = Math.sin(mine.angle);
+        const dy = Math.cos(mine.angle);
+        const wall = dx === 0 ? Infinity : (MINE_WIDTH/2 - 12)/Math.abs(dx);
+        const limit = Math.min(wall, (MINE_HEIGHT - MINE_ORIGIN.y - 8)/dy);
+        let reach = Math.min(limit, mine.length + dt*425);
+        for(const stone of mine.stones){
+            const x = stone.x - MINE_ORIGIN.x;
+            const y = stone.y - MINE_ORIGIN.y;
+            const along = x*dx + y*dy;
+            const across = x*dy - y*dx;
+            const radius = stone.r*.75 + 4;
+            if(along <= 0 || Math.abs(across) >= radius) continue;
+            const contact = along - Math.sqrt(radius*radius - across*across);
+            if(contact >= mine.length && contact <= reach){
+                reach = contact;
+                mine.caught = stone;
+            }
+        }
+        mine.length = reach;
+        if(mine.caught || reach >= limit) mine.phase = 'back';
+        return;
+    }
+    if(mine.phase !== 'back') return;
+    mine.length = Math.max(MINE_REST, mine.length - dt*(mine.caught ? 255 : 520));
+    if(mine.length > MINE_REST) return;
+    if(mine.caught){
+        mine.stones = mine.stones.filter(stone=>stone !== mine.caught);
+        mine.caught = null;
+        mine.collected++;
+        mineCount.textContent = mine.collected + ' / ' + MINE_STONES.length;
+        mineStatus.textContent = mine.stones.length ? '挖到一颗粉色星石！' : '星石挖齐了！点「重来」可以再挖一轮。';
+    } else {
+        mineStatus.textContent = '这钩落空了，再瞄准试试。';
+    }
+    mine.phase = mine.stones.length ? 'aim' : 'done';
+    mineCastButton.disabled = mine.phase === 'done';
+}
+
+function drawMineGem(x,y,r){
+    if(mineGem.complete && mineGem.naturalWidth){
+        const scale = 2*r / Math.max(mineGem.naturalWidth,mineGem.naturalHeight);
+        const w = mineGem.naturalWidth*scale;
+        const h = mineGem.naturalHeight*scale;
+        mineCtx.drawImage(mineGem,x-w/2,y-h/2,w,h);
+        return;
+    }
+    mineCtx.fillStyle = '#ed78a8';
+    mineCtx.beginPath();
+    for(let i=0;i<8;i++){
+        const a = i*Math.PI/4 - Math.PI/2;
+        const size = i%2 ? r*.48 : r;
+        mineCtx.lineTo(x+Math.cos(a)*size,y+Math.sin(a)*size);
+    }
+    mineCtx.closePath();
+    mineCtx.fill();
+}
+
+function drawMine(){
+    const ctx = mineCtx;
+    const p = mine.palette;
+    const sky = ctx.createLinearGradient(0,0,0,MINE_HEIGHT);
+    sky.addColorStop(0,p.sky);
+    sky.addColorStop(1,p.ground);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0,0,MINE_WIDTH,MINE_HEIGHT);
+    for(let layer=0;layer<4;layer++){
+        ctx.fillStyle = [p.light,p.hill,p.ground,p.item][layer];
+        ctx.globalAlpha = layer === 3 ? .16 : .38;
+        const y = 110 + layer*93;
+        ctx.beginPath();
+        ctx.moveTo(0,y+20);
+        ctx.bezierCurveTo(175,y-24,450,y+48,MINE_WIDTH,y+5);
+        ctx.lineTo(MINE_WIDTH,MINE_HEIGHT);
+        ctx.lineTo(0,MINE_HEIGHT);
+        ctx.closePath();
+        ctx.fill();
+    }
+    ctx.globalAlpha = .35;
+    ctx.fillStyle = p.accent;
+    for(let i=0;i<43;i++){
+        const x=(i*137+37)%MINE_WIDTH;
+        const y=120+(i*61)%345;
+        ctx.fillRect(x,y,4+i%4,2);
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = p.light;
+    ctx.fillRect(0,83,MINE_WIDTH,11);
+    ctx.fillStyle = p.accent;
+    ctx.fillRect(0,94,MINE_WIDTH,4);
+    if(mineCharacter.complete && mineCharacter.naturalWidth){
+        const width = 70*mineCharacter.naturalWidth/mineCharacter.naturalHeight;
+        ctx.drawImage(mineCharacter,MINE_ORIGIN.x - width - 27,13,width,70);
+    }
+    ctx.fillStyle = p.item;
+    ctx.beginPath();
+    ctx.arc(MINE_ORIGIN.x,72,20,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = p.light;
+    ctx.beginPath();
+    ctx.arc(MINE_ORIGIN.x,72,8,0,Math.PI*2);
+    ctx.fill();
+
+    for(const stone of mine.stones){
+        if(stone !== mine.caught) drawMineGem(stone.x,stone.y,stone.r);
+    }
+    const dx = Math.sin(mine.angle);
+    const dy = Math.cos(mine.angle);
+    const x = MINE_ORIGIN.x + dx*mine.length;
+    const y = MINE_ORIGIN.y + dy*mine.length;
+    ctx.strokeStyle = p.accent;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(MINE_ORIGIN.x,MINE_ORIGIN.y);
+    ctx.lineTo(x,y);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(-mine.angle);
+    ctx.beginPath();
+    ctx.moveTo(-10,12);
+    ctx.quadraticCurveTo(-9,0,0,0);
+    ctx.quadraticCurveTo(9,0,10,12);
+    ctx.stroke();
+    ctx.restore();
+    if(mine.caught) drawMineGem(x+dx*mine.caught.r*.7,y+dy*mine.caught.r*.7,mine.caught.r);
+}
+
+function mineLoop(now){
+    const dt = mine.last === null ? 0 : Math.min(.04,(now-mine.last)/1000);
+    mine.last = now;
+    if(!gameClocks.miner.paused){
+        stepMine(dt);
+        drawMine();
+    }
+    mine.frame = requestAnimationFrame(mineLoop);
+}
+
+document.getElementById('mMiner').addEventListener('click',openMine);
+document.getElementById('mineQuit').addEventListener('click',closeMine);
+mineCastButton.addEventListener('click',castMineHook);
+mineCanvas.addEventListener('click',castMineHook);
+window.addEventListener('keydown',event=>{
+    if(!minerEl.classList.contains('open') || gameClocks.miner.paused) return;
+    if(event.code !== 'Space' && event.code !== 'ArrowDown' && !(event.code === 'Enter' && event.target === mineCanvas)) return;
+    if(event.code === 'Space' && event.target.closest('button')) return;
+    event.preventDefault();
+    if(!event.repeat) castMineHook();
+});
+
 document.getElementById('mChat').addEventListener('click', ()=>{ hideMenu(); hideFortune(); openChat(); resetIdle(); });
 document.getElementById('mFortune').addEventListener('click', ()=>{ hideMenu(); hideChat(); showFortune(); resetIdle(); });
 document.getElementById('fClose').addEventListener('click', hideFortune);
@@ -5445,6 +5715,7 @@ installGameControls('catch', startCatch, closeCatch);
 installGameControls('gameLink', lnkReset, closeLink, 'lnkRestart');
 installGameControls('jump', jpStartGame, closeJump);
 installGameControls('runner', startRunner, closeRunner);
+installGameControls('miner', resetMine, closeMine);
 installGameControls('ttt', tttStartRps, tttClose, 'tttRestart');
 
 document.addEventListener('pointerdown', resetIdle, true);
